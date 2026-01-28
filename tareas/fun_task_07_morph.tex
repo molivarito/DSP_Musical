@@ -1,0 +1,44 @@
+\section*{Desafío Semanal 07: ``The Morph''}
+
+\begin{center}
+    \textit{``Ni violín, ni trompeta. Algo en medio que no existe en la naturaleza.''}
+\end{center}
+
+\subsection*{Contexto Creativo}
+La mezcla de audio tradicional (crossfade) es aburrida: escuchas dos sonidos a la vez. El verdadero ``Morphing'' implica que el sonido A se transforme estructuralmente en el sonido B. Tu objetivo es crear un instrumento híbrido interpolando los parámetros de sus osciladores.
+
+\subsection*{El Desafío (The Goal)}
+Este es el desafío central de la filosofía SASP. Debes implementar un sistema de **Modelado Sinusoidal** que:
+\begin{enumerate}
+    \item Analice dos sonidos monofónicos (Fuente A y Fuente B).
+    \item Extraiga sus trayectorias de parciales (frecuencia, amplitud, fase).
+    \item Interpole en el tiempo los parámetros para crear un sonido híbrido.
+\end{enumerate}
+
+\subsection*{Instrucciones Técnicas}
+\begin{enumerate}
+    \item **Peak Detection:** En cada frame STFT, detecta los picos locales y refina su frecuencia usando interpolación parabólica.
+    \item **Peak Tracking (McAulay-Quatieri):** Conecta los picos del frame $m$ con los del $m+1$. Resuelve ``nacimientos'' y ``muertes'' de parciales.
+    \item **Authoring (Morphing):**
+    \[
+    f_{hyb}[n] = (1-\alpha) f_A[n] + \alpha f_B[n]
+    \]
+    \[
+    A_{hyb}[n] = (1-\alpha) A_A[n] + \alpha A_B[n]
+    \]
+    Donde $\alpha$ varía de 0 a 1 lentamente. (Nota: esto requiere que A y B tengan el mismo número de parciales activos, o usar un algoritmo de matcheo espectral).
+    \item **Síntesis Aditiva:** Suma los osciladores con los parámetros híbridos.
+\end{enumerate}
+
+\subsection*{Rúbrica de Showcase (30\%)}
+\begin{enumerate}
+    \item \textbf{Cool Factor (10\%):} ¿El sonido intermedio es un timbre coherente o un caos disonante?
+    \item \textbf{Correctitud (10\%):} ¿El algoritmo de tracking sigue bien el pitch fundamental? (Visualiza las trayectorias sobre el espectrograma).
+    \item \textbf{Explicación (10\%):} Mostrar el gráfico de ``espaguetis'' (trayectorias sinusoidales) del análisis.
+\end{enumerate}
+
+\subsection*{Material de Apoyo}
+\begin{itemize}
+    \item \textbf{Lectura:} SASP (Julius O. Smith) y Papers de Xavier Serra (SMS).
+    \item \textbf{Tip:} Para simplificar, puedes usar dos sonidos con pitch constante y similar (ej. una nota larga de flauta y una de clarinete) para evitar la complejidad de matchear melodías distintas.
+\end{itemize}

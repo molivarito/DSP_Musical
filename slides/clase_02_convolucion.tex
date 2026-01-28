@@ -1,0 +1,92 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 02: Convolución y Espacios}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Teoría de la Convolución}
+
+\begin{frame}{Definición Matemática}
+    
+                    La operación fundamental de los sistemas lineales e invariantes en el tiempo (LTI).
+                    \begin{equation*}
+                        y[n] = (x * h)[n] = \sum_{k=-\infty}^{\infty} x[k]h[n-k]
+                    \end{equation*}
+                    \begin{itemize}
+                        \item \textbf{x[k]:} La señal de entrada.
+                        \item \textbf{h[n-k]:} La respuesta al impulso, invertida y desplazada.
+                        \item \textbf{Interpretación:} Cada muestra de entrada 'dispara' una copia escalada de la respuesta al impulso.
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Respuesta al Impulso (IR)}
+    
+                    \begin{block}{La Huella Dactilar Acústica}
+                        Si la entrada es un impulso unitario $\delta[n]$, la salida es $h[n]$.
+                    \end{block}
+                    \vspace{0.5cm}
+                    Una IR captura TODA la información lineal de un espacio o filtro:
+                    \begin{itemize}
+                        \item Reverberación de una iglesia.
+                        \item La resonancia de una caja de guitarra.
+                        \item Un filtro Low-Pass.
+                    \end{itemize}
+                
+\end{frame}
+
+
+\section{Convolución Rápida}
+
+\begin{frame}{Teorema de la Convolución}
+    
+                    La convolución en el tiempo es \textbf{multiplicación} en la frecuencia.
+                    \begin{equation*}
+                        x[n] * h[n] \iff X[k] \cdot H[k]
+                    \end{equation*}
+                    \begin{itemize}
+                        \item Calcular en el dominio del tiempo: $O(N^2)$ (Lento).
+                        \item Calcular vía FFT: $O(N \log N)$ (Muy Rápido).
+                        \item \texttt{scipy.signal.fftconvolve} hace esto por ti.
+                    \end{itemize}
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 02: Impossible Spaces}
+    \begin{alertblock}{Misión}
+        Usar convolución para poner tu voz en espacios que no existen físicamente (IRs creativas).
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Cargar una IR no convencional (ej. sonido de morder una galleta).
+        \item Realizar la convolución con \texttt{fftconvolve}.
+        \item Normalizar el resultado para evitar clipping.
+        \item Escuchar cómo la textura temporal de la IR se 'imprime' en la voz.
+    \end{itemize}
+\end{frame}
+
+\end{document}

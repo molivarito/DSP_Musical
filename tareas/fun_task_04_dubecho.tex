@@ -1,0 +1,41 @@
+\section*{Desafío Semanal 04: ``Dub Echo Machine''}
+
+\begin{center}
+    \textit{``El eco infinito no existe en la física, pero sí en Jamaica (y en tu código).''}
+\end{center}
+
+\subsection*{Contexto Creativo}
+King Tubby y Lee ``Scratch'' Perry inventaron el Dub abusando de sus equipos. Tomaban un eco (delay) y reinyectaban la salida a la entrada (feedback), pero pasándola por un filtro y saturándola. El resultado es un eco que no solo se repite, sino que se transforma: se oscurece y distorsiona con cada repetición hasta convertirse en una atmósfera densa.
+
+\subsection*{El Desafío (The Goal)}
+Debes construir un **Tape Delay Emulador** que incluya tres elementos clave en el lazo de realimentación (feedback loop):
+\begin{enumerate}
+    \item **Delay Line:** Retardo variable (con interpolación si quieres modular el tiempo).
+    \item **Filtro (Tone):** Un filtro Pasa-Bajos o Pasa-Altos que ``desgaste'' las repeticiones.
+    \item **Saturador (Dirt):** Una función no lineal (ej. `tanh`) que comprima y distorsione el sonido si el volumen crece demasiado.
+\end{enumerate}
+¡Cuidado con la auto-oscilación! Ahí es donde ocurre la magia (y donde se rompen los parlantes).
+
+\subsection*{Instrucciones Técnicas}
+La ecuación en diferencias del sistema es:
+\[ y[n] = x[n] + x_{fb}[n] \]
+Donde la señal de feedback $x_{fb}[n]$ se calcula procesando la salida retardada $y[n-D]$:
+\[ x_{fb}[n] = \text{Saturate}\left( G \cdot \text{Filter}( y[n-D] ) \right) \]
+\begin{itemize}
+    \item $G$: Ganancia de feedback (prueba valores $>1.0$ gracias al saturador).
+    \item Implementa un buffer circular para la línea de retardo.
+    \item Usa una función de saturación suave como $f(x) = \tanh(x)$ o un hard clipper controlado.
+\end{itemize}
+
+\subsection*{Rúbrica de Showcase (30\%)}
+\begin{enumerate}
+    \item \textbf{Cool Factor (10\%):} ¿Logras llevar el delay al borde de la oscilación y controlarlo musicalmente?
+    \item \textbf{Correctitud (10\%):} Implementación correcta del buffer circular (sin clicks al dar la vuelta).
+    \item \textbf{Explicación (10\%):} Demo en vivo moviendo el feedback para generar una ``explosión de dub'' controlada.
+\end{enumerate}
+
+\subsection*{Material de Apoyo}
+\begin{itemize}
+    \item \textbf{Lectura:} DAFX, Cap 3 (Delays) y Sección de Efectos de Cinta.
+    \item \textbf{Tip:} Si filtras los agudos en cada repetición ($LFP$), el eco se aleja y se siente más ``analógico''.
+\end{itemize}

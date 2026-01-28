@@ -1,0 +1,68 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 11: MIR \& Audio Fingerprinting}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Music Information Retrieval}
+
+\begin{frame}{Features}
+    
+                    Extraer información semántica de la señal cruda.
+                    \begin{itemize}
+                        \item \textbf{Bajo Nivel:} Zero-Crossing Rate, Spectral Centroid, MFCCs.
+                        \item \textbf{Alto Nivel:} Acordes, BPM, Género, Key.
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{El Algoritmo Shazam}
+    
+                    ¿Cómo identificar una canción en ambiente ruidoso?
+                    \textbf{Landmark-based Fingerprinting (Wang, 2003):}
+                    \begin{enumerate}
+                        \item Encontrar picos locales fuertes en el espectrograma (Constelación).
+                        \item Formar pares (Anclas y Puntos Objetivo).
+                        \item Hash = (Frec1, Frec2, DeltaTiempo).
+                    \end{enumerate}
+                    Es robusto al ruido porque los picos más fuertes sobreviven.
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 11: Dumb Shazaam}
+    \begin{alertblock}{Misión}
+        Crear un sistema de identificación de canciones resistente al ruido.
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Peak Picking en 2D (Espectrograma).
+        \item Hashing geométrico.
+        \item Matching eficiente con diccionarios.
+    \end{itemize}
+\end{frame}
+
+\end{document}

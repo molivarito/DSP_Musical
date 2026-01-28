@@ -1,0 +1,22 @@
+GUÍA PARA EL GRUPO DE SEMINARIO (Semana 07)
+
+TEMA: Sinusoidal
+
+SU MISIÓN:
+Ustedes son los encargados de enseñar este tema al resto de la clase durante el Bloque 1 (70 min).
+
+RECURSOS ENTREGADOS:
+1. Slides_Base.pdf: Presentación base con las fórmulas y estructura. Úsenla, modifíquenla o ignórenla si tienen algo mejor.
+2. Manual del Curso: Lean Capítulo 3a (Modelado Sinusoidal) para entender la profundidad teórica.
+
+LO QUE SE ESPERA:
+1. Claridad Conceptual: Explicar "Cómo funciona" (La intuición) y "La Matemática" (Las fórmulas).
+2. Demos Auditivos: ¡Es un curso de audio! Tienen que haber ejemplos sonoros. Programen demos pequeños o busquen videos.
+3. Live Q&A: Prepárense para responder dudas de sus compañeros.
+
+TIPS:
+- No lean las slides.
+- Usen la pizarra si es necesario.
+- Conecten el tema con música que les guste.
+
+¡Éxito!

@@ -1,0 +1,103 @@
+\section*{Objetivos}
+Al finalizar esta tarea, el/la estudiante será capaz de:
+\begin{itemize}
+  \item Implementar un \textbf{sintetizador sustractivo} con al menos dos osciladores, filtro resonante y envolvente ADSR.
+  \item Aplicar \textbf{estrategias de antialiasing} en osciladores discontinuos (polyBLEP/minBLEP) para tasas comunes (44.1/48 kHz) \cite{zolzer2011,smith2010}.
+  \item Diseñar y evaluar \textbf{ruteos de modulación} (LFOs, FM ligera, ring modulation) y su impacto tímbrico.
+  \item Documentar un flujo reproducible con ejemplos de audio, figuras y un informe técnico breve.
+\end{itemize}
+
+\subsection*{Descripción general}
+Implemente, en Python/MATLAB/Julia, un sintetizador sustractivo orientado a monofonía o polifonía ligera (hasta 4 voces), con: (i) dos osciladores básicos (saw/square/pulse/triangle), (ii) filtro resonante controlable (SVF o biquad), (iii) una envolvente ADSR para amplitud y otra opcional para el filtro, (iv) uno o más LFOs. Incorpore \textit{antialiasing} en los osciladores no band-limited.
+
+\subsection*{Requisitos mínimos}
+\begin{enumerate}
+  \item \textbf{Osciladores (2x)}: al menos dos de: saw, square/pulse, triangle, sine. Implementación con opción \textit{band-limited} mediante polyBLEP o minBLEP. Parámetros: frecuencia (Hz), afinación relativa (semitonos/cents), mezcla.
+  \item \textbf{Filtro resonante}: state-variable filter (SVF) o biquad (lowpass) con control de $f_c$ y $Q$/resonancia. Debe mantenerse estable y libre de saturaciones indeseadas. Para SVF, documente el esquema TPT (topology-preserving transform) si lo usa.
+  \item \textbf{Envolventes}: ADSR con parámetros en ms (A, D, R) y dB o porcentaje (S). Use curvas exponenciales para un comportamiento musicalmente plausible.
+  \item \textbf{Modulación}: al menos un LFO asignable (sine/triangle) para vibrato y/o filtro. Profundidad en unidades musicales (cents para pitch, dB o porcentaje para amplitud, octavas para $f_c$).
+  \item \textbf{Antialiasing}: demuestre en figuras y audio la diferencia entre una saw/square naive y su versión BLEP. Incluya barrido de frecuencia para evidenciar \textit{folding}.
+\end{enumerate}
+
+\subsection*{Extras creativos (opcionales)}
+\begin{itemize}
+  \item \textbf{Ring modulation}: producto entre oscilador portador y modulador; ejemplifique sidebands.
+  \item \textbf{FM ligera/PM}: índice de modulación bajo para enriquecer armónicos (sin llegar a aliasing), documentando espectros resultantes \cite{chowning1973,zolzer2011}.
+  \item \textbf{Control MIDI o interfaz}: mapeo simple (note on/off, velocity, pitch bend) o GUI mínima (sliders) para parámetros principales.
+  \item \textbf{Saturación/drive}: no linealidad suave en la ruta del filtro o salida, con control de ganancia y \textit{make-up}.
+\end{itemize}
+
+\subsection*{Especificación técnica sugerida}
+\paragraph{Ruteo base (bloque).} MIDI/teclado o secuencia de notas -> osciladores (mezcla) -> filtro resonante -> VCA (ADSR) -> salida. LFOs y envolvente de filtro modulan $f_c$, $Q$, pitch y/o amplitud.
+
+\paragraph{BLEP (resumen operativo).} Inserte una corrección band-limited en las discontinuidades de saw/square, ubicando el \textit{transition step} alrededor del cruce de fase. Compare THD o energía alias con y sin BLEP \cite{smith2010}.
+
+\paragraph{Filtro.} SVF digital (forma TPT) o biquad RBJ. Grafique magnitud y fase para varios $Q$ y valide estabilidad (polos dentro del círculo unitario) \cite{zolzer2011}.
+
+\paragraph{ADSR.} Use tiempos en ms convertidos a coeficientes con decaimos/ataques exponenciales. Valide que sustain se mantiene estable a lo largo de la nota.
+
+\subsection*{Datos de prueba y audios}
+Provea patrones de notas (ej. 2 compases, 120 BPM) y frases sostenidas con vibrato y barrido de filtro. Genere al menos 4 archivos WAV: \texttt{raw\_osc.wav}, \texttt{osc\_blep.wav}, \texttt{synth\_no\_mod.wav}, \texttt{synth\_mod.wav}. Tasa: \SI{48}{kHz}, 24-bit PCM.
+
+\subsection*{Validación y figuras obligatorias}
+\begin{enumerate}[label=\alph*)]
+  \item Espectros (FFT) de saw/square naive vs BLEP a varias frecuencias (p. ej. 110, 440, 2k Hz). Indique el nivel de aliasing observable.
+  \item Respuesta en frecuencia del filtro para tres $Q$ y dos $f_c$.
+  \item Curvas ADSR (amplitud vs tiempo) para dos configuraciones representativas.
+  \item Diagrama de ruteo (ASCII) de su sintetizador y tabla de parámetros por preset.
+\end{enumerate}
+
+\subsection*{Informe (2–3 págs)}
+Incluya: (i) objetivo y resumen, (ii) diseño e implementación (osciladores, BLEP, filtro, ADSR, ruteo), (iii) resultados con figuras y referencias a audios, (iv) discusión de artefactos (aliasing residual, \textit{zipper noise}, inestabilidad), (v) conclusiones y trabajo futuro. Cite \cite{zolzer2011,smith2010,chowning1973,cook2002}.
+
+\subsection*{Estructura de repositorio (sugerida)}
+\begin{verbatim}
+Tarea02_SintesisClasica/
++-- README.md
++-- requirements.txt (o Project.toml / environment.yml)
++-- presets/
+|   +-- bass_basic.json
+|   +-- lead_blep.json
++-- src/
+|   +-- osc.py (BLEP, formas de onda)
+|   +-- svf_filter.py (o biquad.py)
+|   +-- env.py (ADSR)
+|   +-- lfo.py
+|   +-- synth.py (ruteo voces, mezcla)
+|   +-- render.py (CLI)
++-- results/
+|   +-- audio/
+|   +-- figures/
++-- tests/ (opcional)
+\end{verbatim}
+
+\paragraph{CLI (ejemplo).}
+\begin{verbatim}
+python src/render.py \
+  --preset presets/lead_blep.json \
+  --bpm 120 --bars 2 --sr 48000 \
+  --out results/audio/synth_mod.wav \
+  --plots results/figures/
+\end{verbatim}
+
+\subsection*{Criterios de evaluación}
+\begin{center}
+\begin{tabular}{l r}
+\toprule
+\textbf{Criterio} & \textbf{Puntaje} \\
+\midrule
+Correctitud DSP (BLEP, filtro, ADSR) & 35\% \\
+Calidad sonora y control de alias/artefactos & 25\% \\
+Diseño de modulación y musicalidad (presets) & 15\% \\
+Informe y visualizaciones & 15\% \\
+Reproducibilidad (repo/CLI) & 10\% \\
+\midrule
+\textit{Extras creativos} (ring, FM ligera, GUI/MIDI, drive) & +10\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Políticas y buenas prácticas}
+Trabajo individual o en parejas (indique roles). No usar VST externos como “caja negra”; sí puede comparar con ellos en el análisis. Mantenga headroom (picos \(\leq\) -1 dBFS). Documente toda normalización y cualquier limitador usado.
+
+\bigskip\noindent\textbf{Referencias breves}: \cite{zolzer2011,smith2010,chowning1973,cook2002}.

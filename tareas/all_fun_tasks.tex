@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{siunitx} % Fixed missing dependency
+
+% Styling
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\bfseries Análisis y Síntesis de Señales Musicales 2025}
+\lhead{Cuaderno de Desafíos Semanales}
+\cfoot{\thepage}
+
+\titleformat{\section}{\Large\bfseries\sffamily\color{blue!70!black}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{black}}{}{0em}{}
+
+\title{
+    \vspace{2cm}
+    \Huge \textbf{Cuaderno de Desafíos} \\
+    \Large Análisis y Síntesis de Señales Musicales \\
+    \vspace{1cm}
+    \large 12 "Fun Tasks" para aprender haciendo
+}
+\author{Equipo Docente}
+\date{2025}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{Introducción}
+Este documento compila los 12 desafíos prácticos del curso. Cada uno está diseñado para completarse en un par de horas y busca explorar un concepto de DSP desde una perspectiva creativa y sonora.
+
+\vspace{1cm}
+
+\phantomsection \addcontentsline{toc}{section}{Desafío 01: The Glitch Art}
+\input{fun_task_01_glitch.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 02: Espacios Imposibles}
+\input{fun_task_02_imposibles.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 03: Auto-Wah Funk}
+\input{fun_task_03_autowah.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 04: The Dub Echo}
+\input{fun_task_04_dubecho.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 05: Robot Voice}
+\input{fun_task_05_robot.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 06: Slow-Motion Speech}
+\input{fun_task_06_slowmo.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 07: The Morph}
+\input{fun_task_07_morph.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 08: Chiptune Hero}
+\input{fun_task_08_chiptune.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 09: FM Bell}
+\input{fun_task_09_fm.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 10: Cuerda Mágica (KS)}
+\input{fun_task_10_ks.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 11: Dumb Shazaam}
+\input{fun_task_11_mir.tex} \newpage
+\phantomsection \addcontentsline{toc}{section}{Desafío 12: AI Timbre Match}
+\input{fun_task_12_ia.tex}
+
+\end{document}

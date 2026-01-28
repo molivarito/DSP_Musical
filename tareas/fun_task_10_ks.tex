@@ -1,0 +1,39 @@
+\section*{Desafío Semanal 10: ``Cuerda Mágica''}
+
+\begin{center}
+    \textit{``Con solo ruido y un delay, invocas el espíritu de una guitarra.''}
+\end{center}
+
+\subsection*{Contexto Creativo}
+El algoritmo Karplus-Strong es legendario por su elegancia. Descubierto ``por error'' al depurar un wavetable, permite sintetizar cuerdas pulsadas (guitarras, bajos, arpas) con una eficiencia computacional absurda. Tu misión es crear un instrumento de cuerda ``físicamente imposible'' (ej. una cuerda de 10 metros de largo).
+
+\subsection*{El Desafío (The Goal)}
+Implementar el algoritmo **Karplus-Strong (KS)** básico:
+\begin{enumerate}
+    \item Llenar un buffer de retardo con **Ruido Blanco** (la excitación o ``pluck'').
+    \item Reproducir el buffer cíclicamente.
+    \item En cada vuelta, filtrar la señal con un promedio simple ($0.5(x_n + x_{n-1})$) que actúa como Low-Pass.
+\end{enumerate}
+El reto extra es modificar el algoritmo original para lograr **notas sostenidas largas** (el algoritmo original decae muy rápido en agudos).
+
+\subsection*{Instrucciones Técnicas}
+\begin{enumerate}
+    \item **Buffer Initialization:** El tamaño del buffer $N$ determina el Pitch: $f_0 \approx f_s / (N + 0.5)$.
+    \item **Feedback Loop:** \texttt{y[n] = 0.5 * (y[n-N] + y[n-(N+1)])}.
+    \item **Extension de Decay (Stretch):** Para que la nota dure más, cambia el filtro promedio por una combinación lineal con un parámetro de pérdida $\rho$:
+    \texttt{y[n] = rho * 0.5 * (y[n-N] + y[n-(N+1)])} con $\rho \to 1.0$.
+    \item **Mecánica de Ejecución:** Crea una función que reciba una frecuencia MIDI y genere el sonido. ¡Toca una escala mayor!
+\end{enumerate}
+
+\subsection*{Rúbrica de Showcase (30\%)}
+\begin{enumerate}
+    \item \textbf{Cool Factor (10\%):} ¿Suena como una guitarra de nylon o como un hit de tecno barato?
+    \item \textbf{Correctitud (10\%):} ¿Las notas están afinadas correctamente? (Ojo con el factor $+0.5$ del filtro).
+    \item \textbf{Explicación (10\%):} Explicar cómo el ruido blanco inicial se transforma en un tono periódico.
+\end{enumerate}
+
+\subsection*{Material de Apoyo}
+\begin{itemize}
+    \item \textbf{Lectura:} Paper original de Karplus \& Strong (1983) o DAFX.
+    \item \textbf{Tip:} Si inicializas el buffer con una onda cuadrada o triangular en vez de ruido, ¿qué instrumento simulas? (Piano vs Guitarra eléctrica).
+\end{itemize}

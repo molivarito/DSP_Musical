@@ -1,0 +1,77 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 12: IA y Audio Generativo}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Deep Learning en Audio}
+
+\begin{frame}{Paradigmas}
+    
+                    \begin{itemize}
+                        \item \textbf{Discriminativo:} Clasificación (Género, Notas).
+                        \item \textbf{Generativo:} Crear nuevo audio. (WaveNet, RAVE, DDSP).
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Difierentiable Digital Signal Processing (DDSP)}
+    
+                    En lugar de que la IA genere samples crudos (difícil), que controle un Sintetizador (fácil).
+                    \begin{equation*}
+                        \text{Audio} = \text{Sinte}(f(t), a(t))
+                    \end{equation*}
+                    La red neuronal aprende a mover las perillas del sinte para imitar un sonido.
+                
+\end{frame}
+
+
+\section{Optimización de Estilo}
+
+\begin{frame}{Style Transfer}
+    
+                    Definir una 'Pérdida' (Loss Function) que mida estilo.
+                    \begin{equation*}
+                        Loss = || S_{target} - S_{generated} ||^2
+                    \end{equation*}
+                    Usar descenso de gradiente para modificar el ruido de entrada hasta que suene como el objetivo.
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 12: Neural Style}
+    \begin{alertblock}{Misión}
+        Entender la 'Distancia Espectral' optimizando un sonido para que se parezca a otro (Timbre Matching).
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Espectrogramas logarítmicos.
+        \item Descenso de gradiente estocástico (la base del Deep Learning).
+        \item Optimización iterativa.
+    \end{itemize}
+\end{frame}
+
+\end{document}

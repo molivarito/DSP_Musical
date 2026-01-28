@@ -1,0 +1,45 @@
+\section*{Desafío Semanal 02: ``Espacios Imposibles''}
+
+\begin{center}
+    \textit{``Si el mundo es una respuesta al impulso, ¿cómo suena el interior de una botella de Coca-Cola?''}
+\end{center}
+
+\subsection*{Contexto Creativo}
+Ya no te interesan las salas de concierto perfectas de Viena o Boston. Quieres que tu música suene como si estuviera atrapada en espacios claustrofóbicos, metálicos o surrealistas. Tu misión es capturar (o sintetizar) la ``firma acústica'' de un objeto cotidiano y transportar una grabación de voz seca a ese interior.
+
+\subsection*{El Desafío (The Goal)}
+Debes obtener una **Respuesta al Impulso (IR)** de un espacio NO convencional (ej. una olla, un tubo de PVC largo, debajo de tu cama, o una IR sintética diseñada matemáticamente) y aplicar **reverberación por convolución** a un track seco.
+El resultado debe evocar claramente la materialidad del espacio elegido.
+
+\subsection*{Instrucciones Técnicas}
+\begin{enumerate}
+    \item **Captura de IR (Opción A - Grabación):**
+    \begin{itemize}
+        \item Genera un ``impulso'' acústico (palmada fuerte, globo explotando) dentro del objeto/espacio.
+        \item Grábalo con la mejor calidad posible (¡cuidado con el clipping!).
+        \item Recorta el silencio inicial para que el ataque sea inmediato.
+    \end{itemize}
+    \item **Síntesis de IR (Opción B - Matemática):**
+    \begin{itemize}
+        \item Genera ruido blanco y aplícale una envolvente exponencial decreciente que filtre frecuencias agudas más rápido que las graves (simulación de aire/material).
+    \end{itemize}
+    \item **Convolución:**
+    \begin{itemize}
+        \item Implementa la convolución en el dominio de la frecuencia: $\mathcal{F}^{-1}\{ \mathcal{F}\{x\} \cdot \mathcal{F}\{h\} \}$.
+        \item Usa `scipy.signal.fftconvolve` para eficiencia.
+    \end{itemize}
+    \item **Mix:** Implementa un control ``Dry/Wet'' para mezclar la señal original con la reverberada.
+\end{enumerate}
+
+\subsection*{Rúbrica de Showcase (30\%)}
+\begin{enumerate}
+    \item \textbf{Cool Factor (10\%):} ¿Qué tan inusual es el espacio? (Puntos extra por IRs grabadas físicamente en lugares raros).
+    \item \textbf{Correctitud (10\%):} ¿La convolución suena natural o hay artefactos de wrap-around circular? (Recuerda Zero-Padding si usas FFT manual).
+    \item \textbf{Explicación (10\%):} Mostrar la foto del objeto/lugar donde grabaste la IR.
+\end{enumerate}
+
+\subsection*{Material de Apoyo}
+\begin{itemize}
+    \item \textbf{Teoría:} Teorema de la Convolución y Sistemas LTI.
+    \item \textbf{Tip:} Si tu IR tiene mucho ruido de fondo, usa un `fade-out` al final para que no ensucie la mezcla.
+\end{itemize}

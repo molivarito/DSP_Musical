@@ -1,0 +1,26 @@
+% manual/main.tex
+\documentclass[11pt,oneside]{book}
+\usepackage{../common/style}
+
+\title{\textbf{\curso} \\ Manual del Curso}
+\author{\profesor}
+\date{\semestre}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\include{chapters/ch0_introduccion}
+\include{chapters/ch1_fundamentos}
+\include{chapters/ch2_tiempo}
+\include{chapters/ch3_stft_vocoder}
+\include{chapters/ch3a_sinusoidal} % Nuevo capítulo SASP
+\include{chapters/ch4_sintesis_modelado}
+\include{chapters/ch5_mir_ia}
+
+\appendix
+\bibliographystyle{plain}
+\bibliography{../common/refs}
+
+\end{document}

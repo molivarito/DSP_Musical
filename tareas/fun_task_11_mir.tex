@@ -1,0 +1,38 @@
+\section*{Desafío Semanal 11: ``Dumb Shazaam''}
+
+\begin{center}
+    \textit{``Tu algoritmo es sordo, pero sorprendentemente bueno para reconocer 'Despacito'.''}
+\end{center}
+
+\subsection*{Contexto Creativo}
+Shazam cambió el mundo identificando música en bares ruidosos. Su secreto no es IA avanzada, sino geometría simple sobre espectrogramas. Tu misión es crear una versión ``tonta'' (Dumb) pero funcional que pueda identificar cuál de las 5 canciones de una base de datos está sonando en un archivo de prueba con ruido.
+
+\subsection*{El Desafío (The Goal)}
+Debes implementar un sistema de **Audio Fingerprinting** simplificado:
+\begin{enumerate}
+    \item **Constelaciones:** Detectar picos prominentes (frecuencia, tiempo) en el espectrograma.
+    \item **Hashing:** Crear ``huellas'' o hashes combinando pares de picos cercanos.
+    \item **Matching:** Comparar los hashes de una grabación ruidosa con los de la base de datos y encontrar la que tenga más coincidencias alineadas en el tiempo.
+\end{enumerate}
+
+\subsection*{Instrucciones Técnicas}
+\begin{enumerate}
+    \item \textbf{Fingerprinting:} Usa \texttt{scipy.signal.find\_peaks} o similar sobre un espectrograma (STFT). Filtra para quedarte solo con los picos más fuertes (ej. top 50 por frame).
+    \item **Fingerprint:** Para cada pico (ancla), busca otro pico en una ``zona objetivo'' futura cercana. Guarda la tupla $(f1, f2, \Delta t)$ como el hash.
+    \item **Database:** Procesa 3 o 4 canciones en WAV y guarda sus listas de hashes en un diccionario/JSON.
+    \item **Query:** Toma un clip de 10 segundos de una de esas canciones, agrégale ruido blanco, y extrae sus hashes.
+    \item **Match:** Cuenta cuántos hashes del query coinciden con cada canción de la DB. ¡La ganadora es la canción!
+\end{enumerate}
+
+\subsection*{Rúbrica de Showcase (30\%)}
+\begin{enumerate}
+    \item \textbf{Cool Factor (10\%):} Demostración en vivo: Reproducir una canción en el celu y que el script diga el nombre.
+    \item \textbf{Correctitud (10\%):} ¿Es robusto al ruido blanco? (Prueba con diferentes SNR).
+    \item \textbf{Explicación (10\%):} Explicar por qué usar pares de picos es mejor que usar picos individuales.
+\end{enumerate}
+
+\subsection*{Material de Apoyo}
+\begin{itemize}
+    \item \textbf{Lectura:} Paper original de Wang (Shazam, 2003).
+    \item \textbf{Tip:} No necesitas una base de datos SQL, usa un diccionario de Python en memoria para esta prueba conceptual.
+\end{itemize}

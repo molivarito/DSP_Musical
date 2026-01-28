@@ -1,0 +1,42 @@
+% common/style.sty -- Estilo compartido para todos los documentos
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style}[2025/09/30 Estilo común curso AySSM]
+
+% Codificación y lenguaje
+\usepackage[spanish,es-noquoting,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Matemática y símbolos
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+
+% Formato general
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=teal}
+
+% Código fuente (opcional)
+% \usepackage{minted} % requiere compilar con -shell-escape
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small, breaklines=true}
+
+% Macros útiles
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+
+% Datos del curso (centralizados)
+\newcommand{\curso}{Análisis y Síntesis de Señales Musicales}
+\newcommand{\sigla}{(pend.)}
+\newcommand{\creditos}{10}
+\newcommand{\requisito}{IEE2103: Señales y Sistemas}
+\newcommand{\profesor}{Prof. Patricio de la Cuadra}
+\newcommand{\semestre}{2025-2}

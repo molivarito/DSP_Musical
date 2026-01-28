@@ -1,0 +1,111 @@
+\section*{Objetivos}
+Al finalizar esta tarea, el/la estudiante será capaz de:
+\begin{itemize}
+    \item Diseñar e implementar filtros digitales FIR e IIR de propósito musical (ecualización básica, suavizado, peine).
+    \item Implementar efectos basados en línea de retardo (eco, \emph{slapback}, chorus/flanger) con retardo fraccionario e interpolación estable.
+    \item Configurar y validar un flujo de trabajo reproducible (scripts, pruebas, audio antes/después, figuras).\footnote{Recuerde mantener headroom: evite clipping y documente cualquier normalización aplicada.}
+    \item Analizar resultados con mediciones objetivas (respuestas en frecuencia/impulso, espectrogramas) y con escucha crítica.
+\end{itemize}
+
+\subsection*{Descripción general}
+Implemente un \textbf{pipeline de procesamiento temporal} para audio monofónico a \SI{48}{kHz}. El pipeline incluirá (A) filtros FIR/IIR, (B) efectos con líneas de retardo y (C) (opcional para bonus) un módulo de \emph{gain staging} y medición de niveles (RMS/peak). Todo el código debe ser \textbf{reproducible por línea de comando}.
+
+\subsection*{Requisitos técnicos}
+\begin{itemize}
+    \item Lenguaje: Python/Julia/MATLAB (a elección). En Python se recomienda: \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}, \texttt{soundfile}/\texttt{wave}. Puede usar \texttt{librosa} para E/S y visualización (no para “resolver” la tarea por usted).
+    \item Frecuencia de muestreo: \SI{48}{kHz}. Si sus archivos están en otra tasa, documente el remuestreo y justifique el filtro antialias usado \cite{oppenheim2010}.
+    \item Formato: WAV PCM 24-bit o 16-bit. Evite MP3 (compresión con pérdidas).
+\end{itemize}
+
+\subsection*{Parte A — Filtros FIR e IIR (\,\textit{DSP core}\,)}
+\paragraph{A1. FIR paso-bajo por ventanas.} Diseñe un FIR con fase aproximadamente lineal para filtrar un \emph{sweep} y un pasaje musical. Represente: respuesta al impulso, magnitud y fase; reporte $f_c$ (\SI{-3}{dB}) y transición. Discuta el efecto de ventanas (Hann, Hamming, Blackman) y del orden del filtro \cite{oppenheim2010,muller2015}.
+
+\paragraph{A2. Ecualizador biquad (IIR).} Implemente un biquad de pico/\emph{notch} o estantería (RBJ) y demuestre su uso como EQ paramétrica\,: $f_0$, $Q$ y ganancia $G$ en dB. Muestre estabilidad (polos dentro del círculo unitario) y trace magnitud/fase para varios $Q$ \cite{zolzer2011}.
+
+\paragraph{A3. Filtro peine.} Construya un peine mediante la suma de una copia retardada: $y[n]=x[n]+g\,x[n-D]$. Muestre las muescas en $f_k\,=\,(2k{+}1)\,f_s/(2D)$ y discuta su uso como efecto y como artefacto a evitar.
+
+\subsection*{Parte B — Efectos con línea de retardo (chorus/flanger/eco)}
+\paragraph{B1. Eco y \emph{slapback}.} Implemente un eco simple y un \emph{slapback} (\SI{80}{ms}–\SI{120}{ms}). Controle mezcla seca/húmeda y realimentación. Documente el tiempo de decaimiento (tiempo a \SI{-20}{dB}) para distintos coeficientes de realimentación.
+
+\paragraph{B2. Retardo fraccionario con interpolación.} Permita $D$ fraccionario usando interpolación (lineal o Lagrange orden 3; alternativamente, todo-paso fraccionario). Compare artefactos en barridos respecto de usar $D$ entero \cite{smith2010,zolzer2011}.
+
+\paragraph{B3. Chorus y flanger.} Module el retardo con un LFO: chorus (\SI{10}{ms}–\SI{30}{ms}) vs flanger (\SI{1}{ms}–\SI{5}{ms}) y, para flanger, agregue realimentación. Analice el espectro de salida y localice el desplazamiento de muescas conforme varía $D(t)$.
+
+\paragraph{B4. Efecto Haas (precedence).} Realice una suma estéreo con copia retardada \(\le\) \SI{35}{ms} y describa la lateralización percibida. Incluya notas de escucha y un espectrograma que evidencie la duplicación temporal \cite{muller2015}.
+
+\subsection*{Parte C — Bonus (hasta +10\%)}
+Implemente un medidor de nivel con envolvente RMS/peak (ataque/liberación) y un limitador con \emph{look-ahead} pequeño para evitar clipping cuando se encadenan módulos (documente latencia y margen de seguridad).
+
+\subsection*{Datos y material}
+Use un fragmento musical propio (\(\sim\) \SI{10}{s}) y señales de prueba (seno \SI{1}{kHz}, ruido blanco, impulso, \emph{sweep} log). Puede generarlas por código. Incluya en el repositorio los WAV de \emph{entrada} y \emph{salida}.
+
+\subsection*{Validación y visualizaciones requeridas}
+\begin{enumerate}[label=\alph*)]
+  \item Respuestas en frecuencia (dB) y fase de los filtros A1–A3.
+  \item Espectrogramas log-magnitud (ventana Hann, $N$ y hop justificados) para al menos un ejemplo por módulo.
+  \item Comparaciones de forma de onda antes/después (fragmentos representativos con ejes y unidades claras).
+  \item Medidas objetivas: frecuencia de corte estimada (\SI{-3}{dB}), ganancia pico/$Q$ de biquad, posición de muescas del peine vs. $D$.
+\end{enumerate}
+
+\subsection*{Informe (2–3 págs)}
+Estructure el informe así: (i) objetivos y resumen, (ii) diseño e implementación (con ecuaciones y decisiones), (iii) resultados (figuras y audios referenciados), (iv) discusión perceptual/artefactos, (v) conclusiones. Cite bibliografía cuando corresponda \cite{oppenheim2010,zolzer2011,smith2010,muller2015}.
+
+\subsection*{Estructura del repositorio}
+\begin{verbatim}
+Tarea01_ProcesamientoTemporal/
++-- README.md
++-- requirements.txt (o Project.toml / environment.yml)
++-- data/
+|   +-- input/
+|   +-- test_signals/   # seno, sweep, ruido, impulso
++-- src/
+|   +-- filters.py (o .m / .jl)
+|   +-- delay_fx.py
+|   +-- utils_io.py
+|   +-- main.py         # CLI: ver ejemplo abajo
++-- results/
+|   +-- audio_before_after/
+|   +-- figures/
++-- notebooks/ (opcional)
+\end{verbatim}
+
+\paragraph{Interfaz por línea de comando (ejemplo).}
+\begin{verbatim}
+python src/main.py \
+  --in data/input/fragmento.wav \
+  --out results/audio_before_after/fragmento_proc.wav \
+  --mode chorus --D0_ms 20 --depth_ms 5 --lfo_hz 0.6 --fb 0.2 \
+  --plots results/figures/
+\end{verbatim}
+
+\subsection*{Criterios de evaluación}
+\begin{center}
+\begin{tabular}{l r}
+\toprule
+\textbf{Criterio} & \textbf{Puntaje} \\
+\midrule
+Correctitud DSP (diseño, estabilidad, validación A1–B3) & 40\% \\
+Calidad sonora y control de artefactos (B1–B4) & 30\% \\
+Claridad y rigor del informe (figuras, análisis, redacción) & 20\% \\
+Reproducibilidad (estructura, scripts/CLI, README) & 10\% \\
+\midrule
+\textit{Bonus Parte C (limitador/look-ahead)} & +10\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Política y buenas prácticas}
+Trabajo individual (puede discutir ideas, pero el código/informe deben ser propios). Cite cualquier recurso externo. No use cajas negras de terceros para resolver apartados (p. ej., no usar un plugin de chorus)\,; sí puede comparar con ellos en la discusión.
+
+\subsection*{Sugerencias y pistas}
+Empiece por pruebas con señales sintéticas (impulso/seno/sweep) para validar. Controle el headroom (\(\le\) \SI{-1}{dBFS} pico). Para chorus/flanger, pruebe interpolación Lagrange orden 3 y compare con lineal. Documente el impacto del orden de ventana en FIR.
+
+\bigskip\noindent\textbf{Referencias breves}\,: \cite{oppenheim2010,smith2010,zolzer2011,muller2015}.
+
+---
+
+(main.tex file updated with the following lines appended at the end:)
+
+\bigskip
+\bibliographystyle{plain}
+\bibliography{../common/refs}

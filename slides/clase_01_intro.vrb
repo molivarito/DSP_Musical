@@ -1,0 +1,11 @@
+\frametitle{Bytes Crudos}
+Si abrimos un WAV como texto/hexadecimal:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+52 49 46 46 24 08 00 00 57 41 56 45 66 6D 74 20 ...
+|R  I  F  F| Size      |W  A  V  E| f  m  t   | ...
+\end{lstlisting}
+\vspace{0.5cm}
+\begin{alertblock}{¡Cuidado!}
+Si rompes el Header ("RIFF", "WAVE"), el reproductor no sabrá qué hacer.
+Si rompes el Payload, crearás \textbf{Glitch Art}.
+\end{alertblock}

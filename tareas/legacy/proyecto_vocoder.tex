@@ -1,0 +1,37 @@
+\section*{Objetivos}
+Implementar un phase vocoder con \emph{time-stretching} y \emph{pitch-shifting} controlables.
+
+\subsection*{Requisitos}
+Comparar ventanas, tamaños de hop, calidad de fase. Presentar demos creativas.
+
+\section*{Descripción}
+El propósito pedagógico de este proyecto es profundizar en la implementación y comprensión del phase vocoder, una herramienta fundamental en procesamiento de señales de audio. El proyecto invita a explorar dos interpretaciones conceptuales del phase vocoder: como un banco de filtros y como una transformación basada en la FFT. A partir de estas bases, se aplicarán transformaciones de tiempo (time-stretching) y de tono (pitch-shifting) sobre señales de audio, analizando los efectos y limitaciones de cada enfoque.
+
+\section*{Requisitos}
+Se espera que los estudiantes experimenten con diferentes tipos de ventanas de análisis, incluyendo Hann, Hamming y Blackman, para evaluar su impacto en la calidad del procesamiento. Además, deberán probar distintos tamaños de salto (hop sizes), comparando valores pequeños y grandes para observar sus efectos en la resolución temporal y la calidad del audio procesado. La gestión de la fase es un aspecto crítico; por ello, se debe implementar y analizar técnicas de sincronización y \emph{unwrapping} de fase para mejorar la coherencia temporal. Los resultados deben incluir ejemplos sonoros creativos que demuestren las capacidades del vocoder, así como comparaciones objetivas mediante espectrogramas y análisis de error de fase.
+
+\section*{Entregables}
+Los entregables consisten en:
+\begin{itemize}
+    \item Un repositorio con el código fuente completo, bien documentado y estructurado.
+    \item Un archivo README detallado que explique cómo ejecutar el código y reproduzca los experimentos realizados.
+    \item Archivos de audio procesados que incluyan ejemplos de \emph{time-stretching}, \emph{pitch-shifting} y combinaciones de ambos.
+    \item Un informe breve en formato PDF que describa la metodología, resultados, análisis y conclusiones del proyecto.
+\end{itemize}
+
+\section*{Criterios de evaluación}
+La evaluación se basará en:
+\begin{itemize}
+    \item La corrección técnica y funcionalidad del phase vocoder implementado.
+    \item La diversidad y profundidad de los experimentos realizados con ventanas, tamaños de hop y gestión de fase.
+    \item La creatividad y calidad de las demos sonoras presentadas.
+    \item La claridad, organización y rigor del informe escrito.
+\end{itemize}
+
+\section*{Referencias}
+\begin{itemize}
+    \item Dolson, M. (1986). The phase vocoder: A tutorial. \emph{Computer Music Journal}, 10(4), 14-27.
+    \item Laroche, J., \& Dolson, M. (1999). Improved phase vocoder time-scale modification of audio. \emph{IEEE Transactions on Speech and Audio Processing}, 7(3), 323-332.
+    \item DAFX: Digital Audio Effects, Udo Zölzer (Ed.), Wiley, 2002.
+    \item The Computer Music Tutorial, Curtis Roads, MIT Press, 1996.
+\end{itemize}

@@ -1,0 +1,15 @@
+# Scientific Stack
+numpy
+scipy
+matplotlib
+
+# Jupyter Environment
+ipython
+notebook
+nbconvert
+nbformat
+ipywidgets
+
+# Utils
+markdown
+notion-client

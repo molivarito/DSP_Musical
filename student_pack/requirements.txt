@@ -1,0 +1,11 @@
+# Análisis y Síntesis de Señales Musicales 2025
+# Student Starter Kit - Requirements
+
+numpy>=1.20
+scipy>=1.7
+matplotlib>=3.4
+soundfile>=0.10
+
+# Optional (for advanced Spectral/AI tasks)
+# librosa>=0.8 
+# torch (only for final project if needed)

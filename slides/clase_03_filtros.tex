@@ -1,0 +1,97 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 03: Filtros LTI y Efectos Dinámicos}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Filtros Digitales}
+
+\begin{frame}{La Ecuación en Diferencias}
+    
+                    Un filtro digital se define recursivamente:
+                    \begin{equation*}
+                        y[n] = \sum_{k=0}^{M} b_k x[n-k] - \sum_{l=1}^{N} a_l y[n-l]
+                    \end{equation*}
+                    \begin{itemize}
+                        \item \textbf{FIR ($a_l=0$):} Solo 'feedforward'. Respuesta finita. Siempre estables.
+                        \item \textbf{IIR ($a_l \neq 0$):} Con 'feedback'. Respuesta infinita. Más eficientes pero riesgo de inestabilidad.
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Resonancia (Polos)}
+    
+                    La ubicación de los \textbf{Polos} en el plano complejo $z$ determina la resonancia.
+                    \begin{itemize}
+                        \item Polo cerca del círculo unitario $\to$ Resonancia fuerte (pico espectral).
+                        \item Polo fuera del círculo $\to$ El filtro explota (inestable).
+                        \item Al mover los polos, cambiamos el timbre dinámicamente.
+                    \end{itemize}
+                
+\end{frame}
+
+
+\section{Filtros Variantes en el Tiempo}
+
+\begin{frame}{El Efecto Wah-Wah}
+    
+                    Un filtro Pasa-Banda con frecuencia central $f_c$ variable.
+                    \vspace{0.3cm}
+                    \begin{itemize}
+                        \item \textbf{LFO Wah:} $f_c$ oscila automáticamente (senoide).
+                        \item \textbf{Auto-Wah:} $f_c$ sigue la amplitud de la señal (Envelope Follower).
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Envelope Follower}
+    
+                    ¿Cómo medimos el volumen instantáneo?
+                    \begin{equation*}
+                        y_{env}[n] = |x[n]| + \alpha \cdot y_{env}[n-1]
+                    \end{equation*}
+                    \begin{itemize}
+                        \item $\alpha \approx 0.99$: Memoria del sistema.
+                        \item Funciona como un rectificador + filtro Low-Pass muy suave.
+                        \item Resultado: Una señal de control suave que sigue el volumen.
+                    \end{itemize}
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 03: Auto-Wah Funk}
+    \begin{alertblock}{Misión}
+        Construir un pedal de Wah que reaccione automáticamente a la intensidad de tu interpretación.
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Implementar el Seguidor de Envolvente (Envelope Follower).
+        \item Mapear la amplitud (0 a 1) a frecuencia (ej. 500Hz a 3000Hz).
+        \item Calcular coeficientes de un filtro Biquad frame a frame.
+    \end{itemize}
+\end{frame}
+
+\end{document}

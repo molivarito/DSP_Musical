@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage{../common/style}
+\begin{document}
+\begin{center}
+{\LARGE \textbf{\curso}}\\[4pt]
+\textbf{Syllabus UC — \semestre}
+\end{center}
+
+\section*{Identificación del curso}
+\begin{tabular}{ll}
+\textbf{Sigla:} & \sigla \\
+\textbf{Créditos:} & \creditos \\
+\textbf{Requisitos:} & \requisito \\
+\textbf{Carácter:} & Optativo de Magíster \\
+\textbf{Tipo:} & Cátedra \\
+\textbf{Palabras clave:} & Procesamiento de señales, audio musical, MIR, IA \\
+\textbf{Nivel formativo:} & Magíster \\
+\textbf{Profesor:} & \profesor \\
+\end{tabular}
+
+\section*{Descripción del curso}
+Este curso aborda los principios del procesamiento digital de señales aplicado al análisis, transformación y síntesis de audio musical, con especial énfasis en una metodología activa que incluye proyectos modulares, aprendizaje basado en problemas y talleres de programación interactiva. Se incorpora un módulo MIR orientado a IA/deep learning para el análisis y modelado avanzado de señales musicales.
+
+\section*{Resultados de aprendizaje}
+\begin{enumerate}[leftmargin=*]
+  \item Analizar señales de audio musical en tiempo y frecuencia utilizando STFT y espectrogramas.
+  \item Diseñar algoritmos de procesamiento temporal y frecuencial para efectos de audio, incluyendo ecualizadores, compresores y retardos.
+  \item Implementar algoritmos de síntesis y modelado físico de instrumentos aplicando técnicas como modelado físico y síntesis sustractiva.
+  \item Aplicar técnicas de MIR tradicionales y de aprendizaje profundo (CNNs, transfer learning, transformers) para análisis musical.
+  \item Integrar creativamente análisis, síntesis y MIR en un proyecto final.
+\end{enumerate}
+
+\section*{Integridad académica y Código de honor}
+El curso promueve un compromiso firme con la integridad académica, enfatizando valores como la honestidad, veracidad, confianza, justicia, respeto y responsabilidad en todas las actividades académicas y colaborativas.
+
+\section*{Metodología: "Guided Active Learning"}
+El curso opera como un laboratorio de investigación colaborativa. Se utiliza una metodología de **Aprendizaje Activo Guiado**, donde los estudiantes asumen el rol de "Expertos" en temas específicos.
+\begin{itemize}[leftmargin=*]
+  \item **Seminarios Docentes (Peer Teaching):** Grupos de estudiantes preparan y dictan la clase técnica de la semana (Módulo 2), incluyendo demostraciones en vivo.
+  \item **Tareas "Fun \& Creative":** Desafíos semanales enfocados en crear artefactos sonoros entretenidos (ej. Glitch Art, Dub Echo, Chiptune).
+  \item **Showcase (Feedback):** El Módulo 1 se dedica a revisar y discutir las soluciones de las tareas de la semana anterior, fomentando el aprendizaje entre pares.
+  \item **Proyecto Semestral (Incubadora):** Tiempo protegido en clases para tutorías y revisión de hitos del proyecto final (Individual o Grupal).
+\end{itemize}
+
+\section*{Evaluación}
+\begin{itemize}[leftmargin=*]
+  \item **Docencia Par (20\%):** Calidad del seminario dictado y material preparado por el grupo.
+  \item **Desafíos "Fun" (30\%):** Cumplimiento y creatividad en las tareas semanales.
+  \item **Proyecto Final (50\%):** Sistema complejo de audio (VST, App, IA). Incluye Hito 1 (10\%), Hito 2 (10\%) y Entrega Final (30\%).
+\end{itemize}
+
+\section*{Contenidos (resumen)}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Fundamentos y percepción}
+    \begin{itemize}
+      \item Señales y sistemas
+      \item Percepción auditiva y psicoacústica
+      \item Representaciones temporales y frecuenciales
+    \end{itemize}
+  \item \textbf{Procesamiento temporal y espectral}
+    \begin{itemize}
+      \item Filtrado y análisis temporal
+      \item Efectos de audio: ecualización, compresión, retardo
+      \item STFT, espectrogramas y análisis espectral
+    \end{itemize}
+  \item \textbf{Análisis en frecuencia y vocoder}
+    \begin{itemize}
+      \item Transformada de Fourier y bancos de filtros
+      \item Vocoder: teoría e implementación
+      \item Modelado espectral: detección de picos, interpolación y SMS (Sines+Noise)
+      \item Aplicaciones de time-stretching y pitch-shifting
+    \end{itemize}
+  \item \textbf{Síntesis y modelado físico}
+    \begin{itemize}
+      \item Síntesis aditiva, sustractiva y modal
+      \item Modelado físico de instrumentos (ej. Karplus–Strong, modal synthesis)
+      \item Técnicas avanzadas e instrumentación virtual
+    \end{itemize}
+  \item \textbf{MIR tradicional y con IA}
+    \begin{itemize}
+      \item Fundamentos de MIR: extracción manual de características (MFCCs, cromagramas, flux, ritmo)
+      \item Clasificación con métodos tradicionales (k-NN, SVM, Random Forest)
+      \item Redes convolucionales y arquitecturas modernas
+      \item Transfer learning y transformers para audio
+      \item Comparación crítica entre enfoques tradicionales y modernos
+    \end{itemize}
+\end{enumerate}
+
+\section*{Bibliografía mínima}
+\begin{itemize}[leftmargin=*]
+  \item Oppenheim, A. V. \& Schafer, R. W. (2010). \textit{Discrete-Time Signal Processing}. 3rd ed. Pearson.
+  \item Smith III, J. O. (2011). \textit{Spectral Audio Signal Processing}. W3K Publishing.
+  \item Smith III, J. O. (2010). \textit{Physical Audio Signal Processing}. W3K Publishing.
+  \item Müller, M. (2015). \textit{Fundamentals of Music Processing}. Springer.
+  \item Zölzer, U. (2011). \textit{DAFX: Digital Audio Effects}. Wiley.
+  \item Ziemer, R. E. (2020). \textit{Signals and Systems: Continuous and Discrete}. Pearson.
+\end{itemize}
+
+\section*{Bibliografía complementaria}
+\begin{itemize}[leftmargin=*]
+  \item Bosi, M. \& Goldberg, R. E. (2003). \textit{Introduction to Digital Audio Coding and Standards}. Springer.
+  \item Chowning, J. \& Bristow, D. (1986). \textit{The Synthesis of Complex Spectra by Means of Frequency Modulation}. Journal of the Audio Engineering Society.
+  \item Cook, P. R. (2002). \textit{Real Sound Synthesis for Interactive Applications}. A K Peters.
+  \item Klapuri, A. \& Davy, M. (2006). \textit{Signal Processing Methods for Music Transcription}. Springer.
+  \item Moore, B. C. J. (2012). \textit{An Introduction to the Psychology of Hearing}. Brill.
+  \item Quatieri, T. F. (2002). \textit{Discrete-Time Speech Signal Processing}. Prentice Hall.
+  \item Rabiner, L. R. \& Schafer, R. W. (1978). \textit{Digital Processing of Speech Signals}. Prentice Hall.
+  \item Rumsey, F. \& McCormick, T. (2009). \textit{Sound and Recording: An Introduction}. Focal Press.
+\end{itemize}
+
+\end{document}

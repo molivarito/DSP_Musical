@@ -1,0 +1,80 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 06: Phase Vocoder \& Time Stretching}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{El Problema del Tiempo}
+
+\begin{frame}{Time Stretching}
+    
+                    Objetivo: Cambiar la duración sin cambiar el tono (Pitch).
+                    \vspace{0.3cm}
+                    \textbf{Método Naive (Mal):}
+                    Repetir frames de STFT.
+                    \begin{itemize}
+                        \item Problema: Discontinuidad de fase en los bordes.
+                        \item Resultado: 'Phasiness', sonido metálico y reverberante.
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{La Solución}
+    
+                    Debemos calcular la \textbf{Frecuencia Instantánea} y propagar la fase correctamente para el nuevo tiempo.
+                
+\end{frame}
+
+
+\section{Fase Desenvuelta}
+
+\begin{frame}{Phase Unwrapping}
+    
+                    La fase salta entre $-\pi$ y $\pi$. Para interpolar, necesitamos la diferencia real:
+                    \begin{equation*}
+                        \Delta \phi = \text{princ}(\phi_{curr} - \phi_{prev} - \Omega_{esperada})
+                    \end{equation*}
+                    \begin{itemize}
+                        \item $\Omega_{esperada}$: El avance de fase natural de ese bin.
+                        \item Si corregimos esto, mantenemos la coherencia de la onda al estirar el tiempo.
+                    \end{itemize}
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 06: Slow-Motion Speech}
+    \begin{alertblock}{Misión}
+        Implementar un Time-Stretcher extremo (400%%) para convertir voz en texturas ambientales.
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Calculo de diferencias de fase entre frames sucesivos.
+        \item Acumulación de fase para síntesis (Phase Integration).
+        \item Estética 'PaulStretch': Sonidos etéreos y congelados.
+    \end{itemize}
+\end{frame}
+
+\end{document}

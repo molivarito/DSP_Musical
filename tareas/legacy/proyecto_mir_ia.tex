@@ -1,0 +1,56 @@
+\section*{Objetivos}
+Diseñar, entrenar y evaluar un sistema de clasificación de timbres o géneros musicales utilizando técnicas de aprendizaje profundo (deep learning). Se espera que el estudiante aplique transfer learning a modelos preentrenados como OpenL3, YAMNet o VGGish, explorando distintas configuraciones y evaluando su desempeño en un dataset curado.
+
+\section*{Descripción}
+El proyecto consiste en la curación y preparación de un dataset adecuado para la clasificación de timbres o géneros musicales, asegurando un balance entre las clases seleccionadas. Se aplicarán técnicas de preprocesamiento como la normalización de audio y la extracción de espectrogramas o características relevantes para el aprendizaje. El enfoque principal será el uso de transfer learning, donde se emplearán modelos preentrenados como OpenL3, YAMNet o VGGish, realizando ajuste fino (fine-tuning) para adaptar estos modelos a la tarea específica. Se fomentará la experimentación con diferentes arquitecturas, configuraciones y parámetros para optimizar el rendimiento del clasificador.
+
+\subsection*{Comparación con técnicas tradicionales}
+En el ámbito de la Recuperación de Información Musical (MIR), los enfoques tradicionales se basan en la extracción manual de características acústicas relevantes, tales como coeficientes cepstrales en la frecuencia Mel (MFCCs), chroma, y flujos espectrales (spectral flux). Estas características son luego utilizadas como entradas para clasificadores convencionales como k-vecinos más cercanos (k-NN), máquinas de vectores de soporte (SVM) o Random Forest. Estos métodos han demostrado eficacia en tareas específicas y ofrecen interpretabilidad, además de requerir menos datos para su entrenamiento. Sin embargo, su capacidad para capturar relaciones complejas y representaciones jerárquicas en los datos de audio es limitada.
+
+Por otro lado, los enfoques modernos basados en aprendizaje profundo emplean arquitecturas como redes neuronales convolucionales (CNNs), redes recurrentes (RNNs) y Transformers, que permiten aprender directamente representaciones discriminativas a partir de datos sin necesidad de ingeniería manual de características. Modelos preentrenados como OpenL3, YAMNet o VGGish proporcionan embeddings de audio que capturan información semántica y acústica de alto nivel, facilitando la transferencia de conocimiento a nuevas tareas mediante fine-tuning. Estas técnicas suelen superar en rendimiento a los métodos tradicionales, especialmente cuando se dispone de grandes cantidades de datos, aunque requieren mayor capacidad computacional y pueden ser menos interpretables.
+
+Explorar modelos modernos en el contexto de este curso se justifica por la oportunidad de aplicar y comprender técnicas de vanguardia en MIR, evaluando sus ventajas y limitaciones frente a enfoques convencionales. Esto permite a los estudiantes desarrollar habilidades prácticas en deep learning y transfer learning, fundamentales para el análisis avanzado de audio musical en la actualidad.
+
+\subsection*{Actividad práctica de comparación}
+Los estudiantes deberán implementar un enfoque tradicional, por ejemplo, la extracción de MFCCs y clasificación con SVM o k-NN, y compararlo con un modelo moderno basado en aprendizaje profundo, como CNN, RNN, Transformer o embeddings preentrenados. Para ello, deberán:
+
+\begin{enumerate}
+    \item Usar el mismo dataset curado para ambos enfoques.
+    \item Evaluar con las mismas métricas: accuracy, F1-score y matriz de confusión.
+    \item Analizar los resultados cuantitativa y cualitativamente, identificando fortalezas y debilidades de cada aproximación.
+\end{enumerate}
+
+
+Además, como parte central del proyecto, los estudiantes deberán diseñar y ejecutar un experimento comparativo entre los enfoques tradicionales y los modernos. Este experimento debe documentar no solo los resultados cuantitativos, sino también discutir los alcances y limitaciones de cada aproximación, respondiendo a preguntas como: ¿qué tipo de errores son más frecuentes en los métodos tradicionales frente a los modernos?, ¿en qué contextos un enfoque clásico podría ser preferible?, y ¿qué implicancias tiene la diferencia en rendimiento para aplicaciones reales en MIR?
+
+Esta actividad busca mostrar los alcances y limitaciones de los métodos tradicionales frente a los modernos, fomentando la reflexión crítica.
+
+\subsection*{Requisitos}
+\begin{itemize}
+    \item Definir un dataset con al menos dos clases equilibradas para la clasificación.
+    \item Generar particiones claras de entrenamiento, validación y prueba.
+    \item Implementar y reportar métricas de evaluación como accuracy, F1-score, matriz de confusión y curvas ROC.
+    \item Documentar el pipeline completo y proveer código reproducible.
+\end{itemize}
+
+\section*{Entregables}
+\begin{itemize}
+    \item Código fuente documentado alojado en un repositorio público o privado.
+    \item Informe técnico detallado que incluya metodología, resultados obtenidos y análisis crítico.
+    \item Conjunto de audios o dataset utilizado, preferentemente con anotaciones, si es posible compartir.
+\end{itemize}
+
+\section*{Criterios de Evaluación}
+\begin{itemize}
+    \item Calidad y adecuación de la curación del dataset.
+    \item Correcta implementación y funcionalidad del pipeline de entrenamiento y evaluación.
+    \item Profundidad y rigor en el análisis de resultados y comparación de modelos.
+    \item Claridad y organización del informe y del código entregado.
+\end{itemize}
+
+\section*{Referencias}
+\begin{itemize}
+  \item Jansen et al., “OpenL3: Deep Audio Representations,” 2018.
+  \item Hershey et al., “CNN Architectures for Large-Scale Audio Classification,” ICASSP 2017.
+  \item Gemmeke et al., “Audio Set: An ontology and human-labeled dataset for audio events,” ICASSP 2017.
+\end{itemize}

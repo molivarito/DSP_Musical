@@ -1,0 +1,71 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 10: Modelado Físico: Karplus-Strong}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Simulando Cuerdas}
+
+\begin{frame}{El Algoritmo KS}
+    
+                    Un modelo simplificado pero increíblemente realista de una cuerda pulsada.
+                    \begin{figure}
+                        \centering
+                        % \includegraphics... Diagrama conceptual
+                        Noise Burst $\to$ Delay Line $\to$ LowPass Filter $\to$ Output
+                    \end{figure}
+                    \begin{enumerate}
+                        \item Llenar un buffer con Ruido Blanco ('Pluck').
+                        \item Reproducir el buffer.
+                        \item Tomar la salida, filtrarla levemente (promedio) y re-inyectarla al inicio.
+                    \end{enumerate}
+                
+\end{frame}
+
+\begin{frame}{Física Detrás}
+    
+                    \begin{itemize}
+                        \item \textbf{Delay $L$:} Largo de la cuerda ($f = f_s / L$).
+                        \item \textbf{Filtro LowPass:} Pérdida de energía. Los agudos se pierden más rápido (fricción del aire).
+                        \item \textbf{Resultado:} Empieza ruidoso, termina senoidal puro.
+                    \end{itemize}
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 10: Magic String}
+    \begin{alertblock}{Misión}
+        Implementar el algoritmo Karplus-Strong para sintetizar una guitarra acústica.
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Uso de Ring Buffers (Buffers circulares).
+        \item Filtro de promediado simple $y[n] = 0.5(x[n] + x[n-1])$.
+        \item Afinación precisa mediante interpolación del delay.
+    \end{itemize}
+\end{frame}
+
+\end{document}

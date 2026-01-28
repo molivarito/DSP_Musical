@@ -1,0 +1,71 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 09: Síntesis FM (Frecuencia Modulada)}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Teoría FM}
+
+\begin{frame}{La Fórmula de Chowning}
+    
+                    Modular la frecuencia de un oscilador con otro oscilador.
+                    \begin{equation*}
+                        y(t) = A \sin(2\pi f_c t + I \sin(2\pi f_m t))
+                    \end{equation*}
+                    \begin{itemize}
+                        \item \textbf{Carrier ($f_c$):} Tono base.
+                        \item \textbf{Modulator ($f_m$):} Define el timbre.
+                        \item \textbf{Index ($I$):} Cantidad de armónicos (Brillo).
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Bandas Laterales (Sidebands)}
+    
+                    Aparecen frecuencias en $f_c \pm k \cdot f_m$.
+                    \begin{block}{Regla de Oro}
+                        \begin{itemize}
+                            \item $f_c / f_m$ Racional (1:2, 2:1) $\to$ Sonido Armónico (Clarinete, Oboe).
+                            \item $f_c / f_m$ Irracional ($1:\sqrt{2}$) $\to$ Inarmónico (Campanas, Gongs).
+                        \end{itemize}
+                    \end{block}
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 09: Metallic Textures}
+    \begin{alertblock}{Misión}
+        Diseñar sonidos metálicos complejos (Campanas, Drones) usando FM simple.
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Implementar la ecuación FM en vectores de tiempo.
+        \item Envolventes separadas para Amplitud e Índice de Modulación (Dinámica tímbrica).
+        \item Exploración de ratios inarmónicos.
+    \end{itemize}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,116 @@
+\chapter{MIR e Inteligencia Artificial}
+
+\section*{Introducción}
+La Recuperación de Información Musical (MIR, por sus siglas en inglés: \emph{Music Information Retrieval}) es un campo interdisciplinario dedicado al desarrollo de métodos computacionales para analizar, procesar y extraer información relevante de señales musicales. Su importancia radica en la amplia variedad de aplicaciones, desde la clasificación automática de géneros y la identificación de canciones, hasta la recomendación personalizada y la generación de contenido musical. MIR se apoya fuertemente en el procesamiento de señales de audio, el aprendizaje automático y la inteligencia artificial para abordar problemas complejos relacionados con la percepción, estructura y significado musical. El avance de las técnicas de IA ha permitido abordar tareas cada vez más sofisticadas, conectando la teoría musical con aplicaciones tecnológicas de gran impacto.
+
+\section{Representaciones}
+El primer paso en la mayoría de los sistemas MIR es transformar la señal de audio en una representación que facilite la extracción de información relevante. Las representaciones más comunes incluyen:
+\begin{itemize}
+    \item \textbf{Espectrograma:} Representa la energía de la señal en el tiempo y la frecuencia, calculando la transformada de Fourier en ventanas sucesivas. Permite visualizar cómo varía el contenido frecuencial, siendo útil para identificar patrones rítmicos y eventos musicales.
+    \item \textbf{Log-mel spectrogram:} Es un espectrograma donde las frecuencias se agrupan según la escala mel y la energía se representa en escala logarítmica, aproximando mejor la percepción humana. Es ampliamente utilizado como entrada para modelos de aprendizaje profundo.
+    \item \textbf{Cromas:} Resumen la energía de las notas musicales (clases de pitch) independientemente de la octava. Son especialmente útiles para tareas de análisis armónico y reconocimiento de acordes.
+    \item \textbf{Cromas:} Resumen la energía de las notas musicales (clases de pitch) independientemente de la octava. Son especialmente útiles para tareas de análisis armónico y reconocimiento de acordes.
+    \item \textbf{MFCCs (Mel Frequency Cepstral Coefficients):} Extraen características relacionadas con el timbre y la envolvente espectral, siendo estándar en reconocimiento de voz y clasificación de instrumentos.
+\end{itemize}
+Cada representación tiene ventajas y limitaciones: por ejemplo, los espectrogramas conservan información detallada pero son de alta dimensión; los cromas son compactos pero pierden información sobre el timbre y la octava. La elección depende de la tarea: los espectrogramas log-mel y MFCCs son comunes en clasificación de géneros y timbres, mientras que los cromas se usan en reconocimiento de acordes y análisis armónico~\cite{muller2015, klapuri_davy2006}.
+
+\subsection{Audio Fingerprinting (Identificación de Audio)}
+Para identificar una canción exacta en una base de datos gigante (como Shazam), no usamos MFCCs ni Cromas. Usamos **Constelaciones de Picos**.
+La idea es encontrar los puntos de máxima energía (picos robustos al ruido) en el espectrograma y codificar su posición relativa en el tiempo.
+\paragraph{Hash:} Se forman pares de picos (ancla y objetivo) y se crea un hash: $(f_1, f_2, \Delta t)$. Este hash es invariante al offset temporal de la canción.
+\paragraph{Task Link:} Crearás tu propio reconocedor de música ("Dumb Shazaam") usando esta técnica en el \textit{Desafío 11}.
+
+\section{Embeddings preentrenados}
+Los \emph{embeddings} son representaciones compactas y de alta abstracción que capturan información relevante de los audios en vectores de baja dimensión. Se obtienen entrenando modelos sobre grandes corpus de audio, de manera supervisada (con etiquetas) o auto-supervisada (aprendiendo a partir de la estructura de los datos sin etiquetas explícitas).
+
+En el enfoque supervisado, los modelos aprenden a discriminar clases específicas (por ejemplo, tipos de sonidos en YAMNet~\cite{gemmeke2017}), mientras que el auto-supervisado busca producir representaciones generales útiles para múltiples tareas (como OpenL3 o CLAP~\cite{deshmukh2022}). Ejemplos populares incluyen:
+\begin{itemize}
+    \item \textbf{YAMNet:} Modelo basado en redes neuronales profundas entrenado para clasificar sonidos en el dominio de AudioSet.
+    \item \textbf{OpenL3:} Modelo auto-supervisado que aprende representaciones multimodales de audio y video.
+    \item \textbf{CLAP:} Modelo contrastivo entrenado para alinear audio y texto, permitiendo búsquedas por descripción textual.
+\end{itemize}
+Estos embeddings se utilizan en \emph{transfer learning}, es decir, como características de entrada para modelos entrenados en tareas específicas, acelerando el desarrollo y mejorando el desempeño en conjuntos de datos pequeños o distintos al original.
+
+\section{Métodos tradicionales de clasificación}
+Antes del auge de las redes neuronales profundas, se utilizaron ampliamente métodos clásicos de aprendizaje de máquinas para tareas de MIR. Estos algoritmos siguen siendo relevantes en contextos donde los datos son limitados o donde se requiere interpretabilidad.
+
+\begin{itemize}
+    \item \textbf{K-Nearest Neighbors (KNN):} Clasifica una muestra en función de las clases de sus vecinos más cercanos en el espacio de características (por ejemplo, vectores de MFCC). Es simple y efectivo en espacios de baja dimensión, aunque su desempeño disminuye con datos de alta dimensión.
+    \item \textbf{Máquinas de Vectores de Soporte (SVM):} Buscan un hiperplano que separe de manera óptima las clases. Se usaron ampliamente en clasificación de géneros e identificación de instrumentos, con buenos resultados utilizando kernels adecuados.
+    \item \textbf{Árboles de decisión y Random Forests:} Modelos interpretables que dividen el espacio de características en reglas jerárquicas. Los Random Forests combinan muchos árboles para mejorar la robustez y reducir el sobreajuste.
+    \item \textbf{Modelos de mezcla de Gaussianas (GMM):} Aproximan la distribución de los datos como combinación de gaussianas, útiles para tareas de modelado de timbre y clustering no supervisado.
+\end{itemize}
+
+Estos métodos suelen depender fuertemente de la calidad de las características diseñadas manualmente (MFCCs, cromas, espectro centroidal, etc.), en contraste con los modelos profundos que aprenden representaciones jerárquicas de manera automática. Sin embargo, su simplicidad, eficiencia y facilidad de interpretación los mantienen vigentes en aplicaciones específicas o como líneas base de comparación~\cite{muller2015}.
+
+Históricamente, estos métodos tradicionales constituyeron el estándar en MIR antes del auge del deep learning. Sirvieron como la base para muchas aplicaciones iniciales y establecieron paradigmas sobre cómo abordar problemas musicales con aprendizaje automático. Su éxito y limitaciones marcaron la transición hacia arquitecturas más modernas, que incorporan aprendizaje profundo para superar barreras en la representación y modelado de señales musicales complejas.
+
+\section{Modelos profundos}
+Los modelos de aprendizaje profundo han revolucionado el campo de MIR. Los más usados incluyen:
+\begin{itemize}
+    \item \textbf{CNN (Redes Convolucionales):} Aprovechan la estructura local de los espectrogramas, detectando patrones de tiempo y frecuencia mediante filtros compartidos. Son eficaces para tareas de clasificación de timbres, géneros y detección de eventos~\cite{hershey2017}.
+    \item \textbf{CRNN (Redes Convolucionales-Recurrentes):} Combinan CNN para extraer características locales y redes recurrentes (como LSTM o GRU) para modelar dependencias temporales, siendo útiles en tareas donde el contexto es relevante, como segmentación o transcripción musical.
+    \item \textbf{Transformers:} Utilizan mecanismos de auto-atención para capturar relaciones a largo plazo en la secuencia. Modelos como AST (Audio Spectrogram Transformer) aplican transformers directamente sobre espectrogramas, logrando resultados competitivos en clasificación y detección~\cite{kong2020}.
+\end{itemize}
+La elección del modelo depende de la tarea y la naturaleza de los datos; los transformers requieren más datos y cómputo, pero pueden modelar contextos más complejos.
+
+\subsection{Generación y Timbre Transfer}
+Más allá de la clasificación, los **Autoencoders Variacionales (VAE)** y **GANs** permiten generar nuevo audio. Modelos como **RAVE** (Realtime Audio Variational autoEncoder) o **DDSP** (Differentiable Digital Signal Processing) aprenden un espacio latente donde podemos interpolar entre timbres.
+\paragraph{Task Link:} En el \textit{Desafío 12 "Neural Style"}, usarás un modelo pre-entrenado para re-sintetizar tu voz con el timbre de una orquesta o una batería.
+
+\section{Datos, partición y evaluación}
+La calidad y representatividad de los datos es crucial. Muchos conjuntos de datos presentan sesgos, como el caso de GTZAN, donde algunas canciones de un mismo artista aparecen en ambos conjuntos de entrenamiento y prueba, inflando artificialmente el desempeño. Es fundamental realizar particiones por artista para evitar la filtración de información y obtener una evaluación realista.
+
+Las métricas comunes incluyen:
+\begin{itemize}
+    \item \textbf{Accuracy} y \textbf{F1-score:} Para tareas de clasificación.
+    \item \textbf{SDR/SIR:} Para separación de fuentes, miden la calidad de la separación respecto a la señal original.
+\end{itemize}
+Existen benchmarks y competencias como MIREX, que promueven la comparación justa y reproducible entre métodos.
+
+\section{Buenas prácticas}
+Para obtener resultados confiables y reproducibles en MIR e IA, se recomienda:
+\begin{itemize}
+    \item \textbf{Data augmentation:} Aplicar transformaciones como cambio de tono, estiramiento temporal o adición de ruido para aumentar la diversidad de los datos y mejorar la generalización.
+    \item \textbf{Control de semillas aleatorias:} Fijar las semillas de los generadores de números aleatorios en librerías y frameworks para asegurar la reproducibilidad de los experimentos.
+    \item \textbf{Documentación de experimentos:} Registrar cuidadosamente los parámetros, configuraciones y resultados de cada experimento para facilitar la comparación y el análisis posterior.
+    \item \textbf{Reproducibilidad:} Compartir código, datos y configuraciones para que otros puedan replicar los resultados obtenidos.
+\end{itemize}
+
+\section{Aplicaciones y proyecto final}
+Las aplicaciones de MIR con IA incluyen:
+\begin{itemize}
+    \item \textbf{Clasificación:} Identificación automática de géneros, instrumentos, o emociones.
+    \item \textbf{Segmentación:} Detección de secciones musicales (estrofa, estribillo), notas o eventos.
+    \item \textbf{Separación:} Extracción de voces, instrumentos o fuentes específicas de una mezcla.
+    \item \textbf{Recomendación:} Sugerencia de música basada en similitud acústica o preferencias del usuario.
+\end{itemize}
+El pipeline típico de un proyecto final MIR-IA incluye:
+\begin{enumerate}
+    \item \textbf{Definición de la tarea y recopilación de datos}, asegurando diversidad y calidad.
+    \item \textbf{Preprocesamiento:} Extracción de representaciones adecuadas (espectrogramas, embeddings).
+    \item \textbf{Partición del dataset:} Realizando splits adecuados (por artista, género, etc.).
+    \item \textbf{Diseño y entrenamiento del modelo:} Selección del modelo (CNN, CRNN, transformer) y ajuste de hiperparámetros.
+    \item \textbf{Evaluación:} Uso de métricas apropiadas y comparación con benchmarks.
+    \item \textbf{Documentación y análisis de resultados:} Reflexión sobre las limitaciones y posibilidades de mejora.
+\end{enumerate}
+Es recomendable implementar y comparar tanto métodos tradicionales (por ejemplo, SVM, KNN con MFCCs) como modelos modernos (CNN, CRNN, Transformers) para que los estudiantes comprendan las diferencias en desempeño, interpretabilidad y requerimientos de datos. Este proceso conecta los conceptos teóricos de procesamiento de señales y aprendizaje profundo con aplicaciones prácticas y creativas.
+
+\section{Ejercicios prácticos}
+
+\begin{enumerate}
+    \item \textbf{Espectrograma y cromas:} 
+    Genere espectrogramas lineales y logarítmicos de un mismo fragmento musical utilizando Python o Matlab. Compare visualmente ambas representaciones y analice las ventajas y desventajas de cada escala en términos de percepción y detección de patrones. A continuación, calcule los vectores de croma correspondientes al mismo fragmento y discuta su utilidad para tareas de reconocimiento de acordes y análisis armónico.
+
+    \item \textbf{Uso de embeddings preentrenados:} 
+    Extraiga embeddings utilizando modelos preentrenados como YAMNet u OpenL3 a partir de una colección de archivos de audio variados. Realice un clustering con k-means sobre los embeddings obtenidos y analice si los grupos formados corresponden a categorías perceptibles, como tipo de instrumento o género musical. Discuta las posibles razones de los agrupamientos observados y las limitaciones del método.
+
+    \item \textbf{Implementación simple de CRNN:} 
+    Entrene un modelo básico CRNN sobre un dataset pequeño, por ejemplo, un conjunto de grabaciones de diferentes instrumentos musicales. Evalúe la precisión del modelo en la clasificación de los sonidos. Experimente realizando data augmentation, como cambios de tono o estiramiento temporal, y compare el desempeño con y sin estas técnicas. Analice el impacto de la augmentación en la generalización del modelo.
+
+    \item \textbf{Recomendación musical:} 
+    Construya un prototipo sencillo de sistema de recomendación musical basado en la distancia entre embeddings extraídos de los audios. Utilice un conjunto de canciones para probar el sistema y evalúe subjetivamente la calidad de las recomendaciones generadas. Reflexione sobre las posibles mejoras y limitaciones del enfoque basado únicamente en características acústicas.
+
+    \item \textbf{Comparación entre métodos tradicionales y modernos:}
+    Utilice un conjunto reducido de datos (por ejemplo, grabaciones cortas de distintos instrumentos) y entrene dos clasificadores: uno basado en un método tradicional (SVM o KNN con MFCCs) y otro basado en un modelo profundo (CNN con espectrogramas log-mel). Compare los resultados en términos de precisión, interpretabilidad y tiempo de entrenamiento. Discuta las ventajas y limitaciones de cada enfoque y reflexione sobre cómo estos métodos pueden complementarse en aplicaciones reales.
+\end{enumerate}

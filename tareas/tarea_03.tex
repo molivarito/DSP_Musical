@@ -1,0 +1,88 @@
+\section*{Objetivos}
+Extraer y analizar características espectrales/tímbricas/ritmicas de un dataset acotado (10--20 archivos).
+
+\subsection*{Entregables}
+Notebook con gráficos y resumen de hallazgos; CSV con features.
+
+\section*{Objetivos}
+Al finalizar esta tarea, el/la estudiante será capaz de:
+\begin{itemize}
+  \item Implementar la extracción de características clásicas de MIR (tímbricas, espectrales, rítmicas).
+  \item Analizar y visualizar dichas características para identificar patrones entre diferentes fragmentos musicales.
+  \item Comparar la discriminación entre categorías básicas (por ejemplo, géneros o instrumentos) usando métodos simples de clasificación.
+  \item Documentar resultados en un notebook reproducible y en archivos de salida estructurados (CSV).
+\end{itemize}
+
+\subsection*{Descripción general}
+Se trabajará con un \textbf{dataset acotado de 10--20 fragmentos de audio} (propios o provistos por el curso), a \SI{44.1}{kHz} o \SI{48}{kHz}, en formato WAV. Cada estudiante implementará un pipeline de \emph{feature extraction} que considere al menos:
+\begin{enumerate}
+  \item \textbf{Características espectrales}: centroid, roll-off, flux, energía por bandas.
+  \item \textbf{Características tímbricas}: MFCCs (12--13 coeficientes), cromagramas.
+  \item \textbf{Características rítmicas}: autocorrelación del onset envelope, tempo estimado, histogramas de intervalos entre onsets.
+\end{enumerate}
+
+Se deberán generar \textbf{gráficos comparativos} (distribuciones, diagramas de dispersión) y un \textbf{resumen analítico} de hallazgos principales.
+
+\subsection*{Requisitos técnicos}
+\begin{itemize}
+  \item Herramientas recomendadas: \texttt{librosa}, \texttt{scipy}, \texttt{numpy}, \texttt{matplotlib}, \texttt{pandas}.
+  \item Los notebooks deben ser \textbf{auto-contenidos}, con celdas que reproduzcan los cálculos y gráficos.
+  \item El CSV debe contener filas = fragmentos y columnas = features agregados (ej. promedio/desviación MFCC, tempo estimado, etc.).
+  \item Documentar supuestos y parámetros (tamaño de ventana, hop, número de coeficientes, algoritmo de onset).
+\end{itemize}
+
+\subsection*{Parte A — Extracción de características}
+\begin{enumerate}[label=A\arabic*)]
+  \item Extraiga centroid, roll-off, flux y energía por bandas para cada archivo. Muestre gráficas de evolución temporal y valores medios.
+  \item Calcule MFCCs (12--13) y cromagramas. Resuma con estadísticos básicos (media, varianza) por archivo.
+  \item Genere onset envelope, autocorrelación y tempo estimado. Muestre histogramas de intervalos de onset.
+\end{enumerate}
+
+\subsection*{Parte B — Análisis exploratorio}
+\begin{enumerate}[label=B\arabic*)]
+  \item Construya un scatter plot de dos features (ej. centroid vs roll-off) para observar separación entre categorías.
+  \item Realice un clustering simple (k-means, $k=2$--$3$) sobre un subconjunto de features y visualice resultados.
+  \item Discuta limitaciones y posibles mejoras (ej. necesidad de más datos, features más robustos).
+\end{enumerate}
+
+\subsection*{Parte C — Informe y entregables}
+\begin{itemize}
+  \item Notebook bien comentado (código + análisis).
+  \item CSV con tabla de features agregados por fragmento.
+  \item Resumen (1--2 páginas) con: objetivos, metodología, hallazgos, conclusiones.
+\end{itemize}
+
+\subsection*{Estructura del repositorio}
+\begin{verbatim}
+Tarea03_MIRTradicional/
++-- README.md
++-- requirements.txt
++-- data/
+|   +-- audio/
+|   +-- metadata.csv (opcional)
++-- notebooks/
+|   +-- tarea03_features.ipynb
++-- results/
+|   +-- features.csv
+|   +-- figures/
+\end{verbatim}
+
+\subsection*{Criterios de evaluación}
+\begin{center}
+\begin{tabular}{l r}
+\toprule
+\textbf{Criterio} & \textbf{Puntaje} \\
+\midrule
+Correctitud en la extracción de features & 40\% \\
+Calidad del análisis exploratorio y visualizaciones & 25\% \\
+Estructura y reproducibilidad del notebook/repositorio & 20\% \\
+Claridad del resumen (síntesis y conclusiones) & 15\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Políticas y buenas prácticas}
+Trabajo individual. Se permite usar funciones de alto nivel de \texttt{librosa}, pero debe quedar claro qué parámetros se emplean y cómo afectan los resultados. Cite bibliografía y documente limitaciones.
+
+\bigskip
+\noindent\textbf{Referencias breves}: \cite{muller2015,klapuri_davy2006,gemmeke2017}

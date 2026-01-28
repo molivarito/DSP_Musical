@@ -1,0 +1,60 @@
+\mode<presentation>
+
+% Packages
+\usepackage{xcolor}
+\usepackage{tikz}
+% \usepackage{fontspec} % Removed for pdflatex compatibility
+% Let's use standard fonts for safety first
+\usepackage{lmodern}
+
+% Colors (Matching Teacher's Guide)
+\definecolor{colorFundamentos}{RGB}{0, 80, 150} % Darker Blue
+\definecolor{colorEspectro}{RGB}{0, 100, 0} % Darker Green
+\definecolor{colorCreacion}{RGB}{100, 0, 100} % Darker Purple
+\definecolor{colorAccent}{RGB}{200, 50, 50} % Red Accent
+
+\setbeamercolor{palette primary}{bg=colorFundamentos,fg=white}
+\setbeamercolor{palette secondary}{bg=colorFundamentos!80!white,fg=white}
+\setbeamercolor{palette tertiary}{bg=colorFundamentos!60!white,fg=white}
+\setbeamercolor{structure}{fg=colorFundamentos} % Itemize, titles, etc.
+
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{frametitle}{parent=palette primary}
+
+% Inner Theme
+\useinnertheme{rectangles}
+\setbeamertemplate{itemize items}[square]
+
+% Outer Theme
+\useoutertheme{infolines}
+\setbeamertemplate{navigation symbols}{} % No nav symbols
+
+% Fonts
+\usefonttheme{professionalfonts}
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+
+% Title Page Customization
+\defbeamertemplate*{title page}{customized}[1][]
+{
+  \vbox{}
+  \vfill
+  \begin{centering}
+    \begin{beamercolorbox}[sep=8pt,center,#1]{title}
+      \usebeamerfont{title}\inserttitle\par%
+    \end{beamercolorbox}%
+    \vskip1em\par
+    \begin{beamercolorbox}[sep=8pt,center,#1]{author}
+      \usebeamerfont{author}\insertauthor
+    \end{beamercolorbox}
+    \vskip1em\par
+    \begin{beamercolorbox}[sep=8pt,center,#1]{date}
+      \usebeamerfont{date}\insertdate
+    \end{beamercolorbox}\vskip0.5em
+    {\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+  \end{centering}
+  \vfill
+}
+
+\mode
+<all>

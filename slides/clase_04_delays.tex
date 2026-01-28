@@ -1,0 +1,90 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 04: Delays, Ecos y Feedback}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Líneas de Retardo}
+
+\begin{frame}{Delay Simple vs Feedback Delay}
+    
+                    \textbf{Delay Simple:} $y[n] = x[n-D]$
+                    \vspace{0.3cm}
+                    \textbf{Feedback Delay (Eco):}
+                    \begin{equation*}
+                        y[n] = x[n] + g \cdot y[n-D]
+                    \end{equation*}
+                    \begin{itemize}
+                        \item $D$: Tiempo de retardo en muestras ($ms \times f_s$).
+                        \item $g$: Ganancia de feedback ($< 1$ para estabilidad).
+                        \item Produce una serie infinita de ecos que decaen.
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Filtro Peine (Comb Filter)}
+    
+                    En frecuencia, sumar una señal con su versión retardada cancela ciertas frecuencias:
+                    \begin{itemize}
+                        \item Se crean 'notch' (valles) periódicos.
+                        \item Sonido metálico característico.
+                        \item Base de Flangers y Chorus (cuando $D$ varía).
+                    \end{itemize}
+                
+\end{frame}
+
+
+\section{El Genero Dub}
+
+\begin{frame}{Estética del Dub}
+    
+                    El estudio como instrumento (King Tubby, Lee Perry).
+                    \vspace{0.3cm}
+                    \begin{alertblock}{La Técnica}
+                        Insertar una consola entera en el bucle de feedback del delay.
+                        \begin{itemize}
+                            \item Saturación (Tape Distorsion).
+                            \item EQ (Cortar bajos/altos en cada repetición).
+                            \item Spring Reverb en el eco.
+                        \end{itemize}
+                    \end{alertblock}
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 04: The Dub Echo}
+    \begin{alertblock}{Misión}
+        Crear una unidad de eco saturada y caótica, emulando la saturación de cinta.
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Buffer Circular: Escribir en índice $n$, leer en $n-D$.
+        \item Feedback saturado: Insertar $\tanh(\cdot)$ en el lazo para evitar explosión digital.
+        \item Pitch Shifting: Cambiar la velocidad de lectura simulando la física de la cinta.
+    \end{itemize}
+\end{frame}
+
+\end{document}

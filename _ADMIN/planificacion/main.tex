@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage{../common/style}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+{\LARGE \textbf{Planificación detallada — \curso}}\\[4pt]
+\textbf{\semestre}
+\end{center}
+
+\setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}
+\begin{longtable}{@{}r p{0.30\linewidth} p{0.30\linewidth} p{0.28\linewidth}@{}}
+\toprule
+\textbf{Sem} & \textbf{Módulo 1 (Feedback)} & \textbf{Módulo 2 (Seminario/Taller)} & \textbf{Tarea Fun (Casa)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Sem} & \textbf{Módulo 1 (Feedback)} & \textbf{Módulo 2 (Seminario/Taller)} & \textbf{Tarea Fun (Casa)} \\
+\midrule
+\endhead
+1 & Intro curso, Setup (Git/Python) & \textbf{Taller DSP Básico (Prof)} \newline Live coding: audio IO, plots & \textbf{The Glitch Art} \newline Manipulación raw bytes \\
+2 & Showcase: Glitch Art & \textbf{LTI y Percepción (Prof)} \newline Convolución, Sicoacústica & \textbf{Espacios Imposibles} \newline Reverb con IRs inusuales \\
+3 & Showcase: Espacios Imposibles \newline \textit{Asignación de Grupos} & \textbf{Filtros Digitales (Grupo 1)} \newline FIR/IIR, Biquads, EQ & \textbf{Auto-Wah Funk} \newline Filtro con Envelope Follower \\
+4 & Showcase: Auto-Wah Funk & \textbf{Delays y Efectos (Grupo 2)} \newline Chorus, Flanger, Echo & \textbf{Dub Echo Machine} \newline Delay saturado + filtros \\
+5 & \textbf{Hito 1: Pitch Proyecto} \newline (3 min por alumno) & \textbf{STFT y Ventanas (Grupo 3)} \newline Matemáticas STFT, OLA & \textbf{Robot Voice} \newline Fase cero / Mag constante \\
+6 & Showcase: Robot Voice & \textbf{Phase Vocoder (Grupo 4)} \newline Unwrapping, Time-Stretch & \textbf{Slow-Motion Speech} \newline Stretch 400\% etéreo \\
+7 & Showcase: Slow-Motion Speech & \textbf{Modelado Sinusoidal (Grupo 5)} \newline Peak tracking (MQ), SMS & \textbf{The Morph} \newline Interpolación espectral \\
+8 & Showcase: The Morph & \textbf{Síntesis Clásica (Grupo 6)} \newline Aditiva, Wavetable, Sustractiva & \textbf{Chiptune Hero} \newline SFX 8-bit sintéticos \\
+9 & Showcase: Chiptune Hero & \textbf{Síntesis FM/PM (Grupo 7)} \newline Modulación compleja & \textbf{Metallic Textures} \newline Paisaje sonoro FM sci-fi \\
+10 & \textbf{Hito 2: MVP Demo} \newline Prototipo funcional & \textbf{Modelado Físico (Grupo 8)} \newline Karplus-Strong, Waveguides & \textbf{Cuerda Mágica} \newline K-S con decay variable \\
+11 & Showcase: Cuerda Mágica & \textbf{MIR Tradicional (Grupo 9)} \newline Features, Pitch (YIN) & \textbf{Dumb Shazaam} \newline Identificador simple \\
+12 & Showcase: Dumb Shazaam & \textbf{IA / Deep Learning (Grupo 10)} \newline CNNs, Timbre Transfer & \textbf{Neural Style} \newline (Opcional/Bonus) \\
+13 & Tutorías Proyecto Final & Trabajo Proyecto Final & Avance Proyecto \\
+14 & \textbf{Hito 3: Pre-Entrega} & Ajustes finales & Preparar presentación \\
+15 & \textbf{EXAMEN / DEMO DAY} & Concierto y Feria & Entrega Final \\
+\bottomrule
+\end{longtable}
+
+\end{document}

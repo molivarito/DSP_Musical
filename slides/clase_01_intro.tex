@@ -1,0 +1,135 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+
+\title{Clase 01: Introducción y Fundamentos}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+% Slide 1: Title
+\frame{\titlepage}
+
+% Slide 2: Agenda
+\begin{frame}{Hoja de Ruta de Hoy}
+    \tableofcontents
+\end{frame}
+
+\section{Filosofía del Curso}
+
+% Slide 3
+\begin{frame}{¿Qué vamos a aprender?}
+    \textbf{Objetivo:} Entender el audio digital desde sus moléculas (bits) hasta la inteligencia artificial.
+    \vspace{0.5cm}
+    \begin{itemize}
+        \item \textbf{Módulo 1: Fundamentos:} Bytes, Filtros, Delays.
+        \item \textbf{Módulo 2: Espectro:} FFT, Vocoders, Morphing.
+        \item \textbf{Módulo 3: Creación:} Síntesis FM, Modelado Físico, AI.
+    \end{itemize}
+\end{frame}
+
+% Slide 4
+\begin{frame}{Metodología "Active Learning"}
+    \begin{alertblock}{No más teóricas aburridas}
+        Olvida las clases de 3 horas de ecuaciones en la pizarra.
+    \end{alertblock}
+    \vspace{0.5cm}
+    \begin{itemize}
+        \item \textbf{Fun Tasks (Semanales):} Desafíos de código creativos.
+        \item \textbf{Proyectos (Hitos):} Construcción de herramientas complejas.
+        \item \textbf{Showcase:} Cada clase empieza mostrando TU tarea.
+    \end{itemize}
+\end{frame}
+
+\section{Audio Digital 101}
+
+% Slide 5
+\begin{frame}{Sonido Analógico vs Digital}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{Analógico:}
+        \begin{itemize}
+            \item Continuo en tiempo.
+            \item Continuo en amplitud.
+            \item Infinitos detalles.
+        \end{itemize}
+        
+        \column{0.5\textwidth}
+        \textbf{Digital:}
+        \begin{itemize}
+            \item Discreto en tiempo ($f_s$).
+            \item Discreto en amplitud (bits).
+            \item Una lista de números.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% Slide 6
+\begin{frame}{Sampling Rate ($f_s$)}
+    ¿Cuántas fotos por segundo tomamos del sonido?
+    \vspace{0.5cm}
+    \begin{itemize}
+        \item \textbf{Nyquist-Shannon:} $f_s > 2 \times f_{max}$
+        \item \textbf{CD Quality:} 44,100 Hz (Cubre hasta 22 kHz).
+        \item \textbf{Video:} 48,000 Hz.
+    \end{itemize}
+\end{frame}
+
+\section{La Anatomía de un WAV}
+
+% Slide 7
+\begin{frame}{¿Qué hay dentro de un archivo .wav?}
+    No es magia, son bytes. Un archivo WAV tiene dos partes:
+    \vspace{0.5cm}
+    \begin{enumerate}
+        \item \textbf{Header (Cabecera):} Los primeros 44 bytes.
+        \begin{itemize}
+            \item Dice: "Soy un WAV", "Tengo 2 canales", "44100 Hz".
+        \end{itemize}
+        \item \textbf{Payload (Datos):} El resto del archivo.
+        \begin{itemize}
+            \item Son las muestras de audio (PCM).
+            \item Si los modificas, el sonido cambia.
+        \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+% Slide 8: Visualizing WAV
+\begin{frame}[fragile]{Bytes Crudos}
+Si abrimos un WAV como texto/hexadecimal:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+52 49 46 46 24 08 00 00 57 41 56 45 66 6D 74 20 ...
+|R  I  F  F| Size      |W  A  V  E| f  m  t   | ...
+\end{lstlisting}
+\vspace{0.5cm}
+\begin{alertblock}{¡Cuidado!}
+Si rompes el Header ("RIFF", "WAVE"), el reproductor no sabrá qué hacer.
+Si rompes el Payload, crearás \textbf{Glitch Art}.
+\end{alertblock}
+\end{frame}
+
+\section{Desafío Semanal 01}
+
+% Slide 9
+\begin{frame}{Task 01: The Glitch Art}
+    \begin{block}{Tu Misión}
+        Escribir un script en Python que corrompa un archivo de audio INTENCIONALMENTE, pero manteniéndolo reproducible.
+    \end{block}
+    \vspace{0.5cm}
+    \textbf{Reglas:}
+    \begin{enumerate}
+        \item Leer el archivo como \texttt{bytes} (modo 'rb').
+        \item NO tocar los primeros 44 bytes (Header).
+        \item Modificar aleatoriamente bytes del cuerpo.
+        \item Guardar y escuchar el resultado.
+    \end{enumerate}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,83 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 07: Modelado Sinusoidal (Spectral Modelling)}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Más allá de los Bins}
+
+\begin{frame}{Picos vs Bins}
+    
+                    La STFT es una rejilla fija. Los instrumentos reales tienen frecuencias que no caen exacto en un bin.
+                    \vspace{0.3cm}
+                    \textbf{Sinusoidal Modeling:}
+                    \begin{itemize}
+                        \item Encontrar los \textbf{Picos} locales en la magnitud.
+                        \item Interpolar parabólicamente para hallar frecuencia exacta.
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Tracking (McAulay-Quatieri)}
+    
+                    Conectar los picos de un frame al siguiente para formar \textbf{Trajectorias} (Partials).
+                    \begin{itemize}
+                        \item Nace y muere un parcial ("Birth/Death").
+                        \item Permite manipulación elástica total.
+                    \end{itemize}
+                
+\end{frame}
+
+
+\section{Modelo SMS (Serra)}
+
+\begin{frame}{Sines + Residual}
+    
+                    Todo sonido se puede modelar como:
+                    \begin{equation*}
+                        x(t) = \sum A_k(t)\cos(\phi_k(t)) + e(t)
+                    \end{equation*}
+                    \begin{itemize}
+                        \item \textbf{Parte Determinista:} Senoides (Armónicos).
+                        \item \textbf{Parte Estocástica (Residual):} Ruido (Soplo, arco, fricción).
+                    \end{itemize}
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 07: The Morph}
+    \begin{alertblock}{Misión}
+        Realizar un 'Morphing' híbrido entre dos instrumentos (ej. Oboe transformándose en Voz).
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Análisis de picos espectrales.
+        \item Interpolación de parámetros: $f_{mix} = \alpha f_1 + (1-\alpha) f_2$.
+        \item Resíntesis aditiva (suma de senoides) 'banco de osciladores'.
+    \end{itemize}
+\end{frame}
+
+\end{document}

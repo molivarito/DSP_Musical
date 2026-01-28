@@ -1,0 +1,135 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\geometry{top=2cm, bottom=2cm, left=2cm, right=2cm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{mindmap, shadows}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% Colores del curso
+\definecolor{colorFundamentos}{RGB}{200, 230, 255} % Azul claro
+\definecolor{colorEspectro}{RGB}{220, 255, 220} % Verde claro
+\definecolor{colorCreacion}{RGB}{255, 230, 255} % Rosa claro
+\definecolor{colorProyecto}{RGB}{255, 255, 220} % Amarillo claro
+
+\title{\textbf{Bitácora Docente 2025} \\ \large Análisis y Síntesis de Señales Musicales}
+\author{Hoja de Ruta del Profesor}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section*{Panorama General (Mindmap)}
+El curso está diseñado como un viaje desde la señal cruda hacia la inteligencia artificial.
+
+\usetikzlibrary{trees, shapes.geometric, arrows, positioning, shadows}
+
+\begin{center}
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    edge from parent fork right,
+    grow=right,
+    level 1/.style={sibling distance=3.5cm, level distance=4cm},
+    level 2/.style={sibling distance=0.8cm, level distance=5cm},
+    every node/.style={draw, rounded corners, align=center, drop shadow, fill=white},
+    root/.style={fill=black!10, text width=3cm, font=\bfseries},
+    mod1/.style={fill=colorFundamentos, text width=3cm},
+    mod2/.style={fill=colorEspectro, text width=3cm},
+    mod3/.style={fill=colorCreacion, text width=3cm},
+    mod4/.style={fill=colorProyecto, text width=3cm},
+    task/.style={fill=white, text width=4cm, font=\footnotesize, draw=none, drop shadow={opacity=0}}
+]
+
+  \node [root] {Señales \\ Musicales}
+    child { node [mod4] {Evaluación}
+      child { node [task] {Proyecto Final} }
+      child { node [task] {Seminarios} }
+    }
+    child { node [mod3] {Creación (S9-12)}
+      child { node [task] {12: Neural Style} }
+      child { node [task] {11: Adio Fingerprint} }
+      child { node [task] {10: Karplus-Strong} }
+      child { node [task] {09: Síntesis FM} }
+    }
+    child { node [mod2] {Espectro (S5-8)}
+      child { node [task] {08: Chiptune} }
+      child { node [task] {07: Sinusoidal} }
+      child { node [task] {06: Phase Vocoder} }
+      child { node [task] {05: STFT Robot} }
+    }
+    child { node [mod1] {Fundamentos (S1-4)}
+      child { node [task] {04: Dub Echo} }
+      child { node [task] {03: Auto-Wah} }
+      child { node [task] {02: Convolución} }
+      child { node [task] {01: Glitch Art} }
+    };
+
+\end{tikzpicture}
+}
+\end{center}
+
+\section*{Metodología: Peer Teaching (Seminarios)}
+
+La clase se basa en que \textbf{los estudiantes enseñan} (Bloque 1) y \textbf{programan} (Bloque 2).
+\begin{itemize}
+    \item \textbf{Rol del Profesor:} Moderador, "Fact-checker" en tiempo real y líder del taller de código.
+    \item \textbf{Rol del Estudiante:} Un grupo expone el tema de la semana usando los "Seminar Kits".
+    \item \textbf{Evaluación:} Rúbrica de seminario (Claridad, rigor técnico, calidad de demos).
+\end{itemize}
+
+\newpage
+\section*{Roadmap Semanal (The Cheat Sheet)}
+
+\begin{tabularx}{\textwidth}{@{} c l X X @{}}
+\toprule
+\textbf{Sem} & \textbf{Tema (Seminario)} & \textbf{Fun Task (Taller)} & \textbf{Prep \& Moderación} \\
+\midrule
+\multicolumn{4}{@{}l@{}}{\cellcolor{colorFundamentos}\textit{\textbf{Módulo 1: Fundamentos y Tiempo}}} \\
+\midrule
+01 & Bytes \& Bits & \textbf{01 The Glitch Art} \newline \textit{Manipular bytes crudos} & \textbf{Script:} Leer WAV con \texttt{open('rb')} y cambiar 1 byte. \newline \textbf{Leer:} Steiglitz Cap 1. \\
+\addlinespace
+02 & Convolución & \textbf{02 Impossible Spaces} \newline \textit{IRs creativas} & \textbf{Demo:} Graba palmada real como IR. \newline \textbf{Leer:} DAFX Cap 2 (LTI). \\
+\addlinespace
+03 & Filtros LTI & \textbf{03 Auto-Wah Funk} \newline \textit{Envelope Follower} & \textbf{Check:} Fórmula del Env. Follower. \newline \textbf{Leer:} DAFX Cap 2.3. \\
+\addlinespace
+04 & Delays & \textbf{04 Dub Echo} \newline \textit{Feedback Saturado} & \textbf{Demo:} Feedback $>1$ y saturación. \newline \textbf{Leer:} Smith (Physical Audio). \\
+\midrule
+\multicolumn{4}{@{}l@{}}{\cellcolor{colorEspectro}\textit{\textbf{Módulo 2: Espectro y Transformadas}}} \\
+\midrule
+05 & STFT Basics & \textbf{05 Robot Voice} \newline \textit{Phase=0} & \textbf{Analogía:} Fase como ``tiempo relativo''. \newline \textbf{Leer:} SASP Cap 8. \\
+\addlinespace
+06 & Phase Vocoder & \textbf{06 Slow-Mo Speech} \newline \textit{Time Stretch} & \textbf{Demo:} Phasiness (error de fase). \newline \textbf{Leer:} DAFX Cap 7. \\
+\addlinespace
+07 & Sinusoidal & \textbf{07 The Morph} \newline \textit{Timbre A $\to$ B} & \textbf{Visual:} Tracks de McAulay-Quatieri. \newline \textbf{Leer:} Paper SMS (X. Serra). \\
+\addlinespace
+08 & Síntesis 101 & \textbf{08 Chiptune Hero} \newline \textit{8-bit SFX} & \textbf{Historia:} NES APU y Aliasing. \newline \textbf{Leer:} Videos sobre Chiptune. \\
+\midrule
+\multicolumn{4}{@{}l@{}}{\cellcolor{colorCreacion}\textit{\textbf{Módulo 3: Creación Avanzada}}} \\
+\midrule
+09 & Síntesis FM & \textbf{09 Metallic Textures} \newline \textit{Drones Inarmónicos} & \textbf{Tip:} Ratio $1:\sqrt{2}$ (Campanas). \newline \textbf{Leer:} Chowning 1973. \\
+\addlinespace
+10 & Modelado Físico & \textbf{10 Magic String} \newline \textit{Karplus-Strong} & \textbf{Demo:} Ruido vs Sawtooth en buffer. \newline \textbf{Leer:} Smith (Physical Audio). \\
+\addlinespace
+11 & MIR & \textbf{11 Dumb Shazaam} \newline \textit{Fingerprinting} & \textbf{Code:} \texttt{find\_peaks} en espectrograma. \newline \textbf{Leer:} Paper Shazam (Wang). \\
+\addlinespace
+12 & AI Audio & \textbf{12 Neural Style} \newline \textit{Timbre Transfer} & \textbf{Demo:} Colab con RAVE/DDSP. \newline \textbf{Leer:} GitHub de RAVE. \\
+\bottomrule
+\end{tabularx}
+
+\section*{Checklist Antes de Clase}
+\begin{itemize}[label=$\Box$]
+    \item ¿Contacté al \textbf{Grupo del Seminario} para ver si necesitan ayuda?
+    \item ¿Tengo las slides de respaldo por si el grupo falla?
+    \item ¿Tengo el código de la \textit{Fun Task} resuelto para el taller?
+    \item ¿He descargado los audios de ejemplo?
+\end{itemize}
+
+\end{document}

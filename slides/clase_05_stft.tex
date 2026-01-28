@@ -1,0 +1,93 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 05: Análisis Espectral: La STFT}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Transformada de Tiempo Corto (STFT)}
+
+\begin{frame}{Definición STFT}
+    
+                    La FFT asume señales eternas. Para música, necesitamos 'ventanas'.
+                    \begin{equation*}
+                        X(m,k) = \sum_{n=0}^{N-1} x[n+mR] \cdot w[n] \cdot e^{-j 2\pi k n / N}
+                    \end{equation*}
+                    \begin{itemize}
+                        \item \textbf{w[n]:} Ventana (Hann, Hamming) para suavizar bordes.
+                        \item \textbf{R (Hop):} Salto entre ventanas (ej. N/2 o N/4).
+                        \item Resultado: Una matriz compleja (Tiempo x Frecuencia).
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Reconstrucción (Overlap-Add)}
+    
+                    Para volver al tiempo sin distorsión, las ventanas deben sumar constante:
+                    \begin{equation*}
+                        \sum_{m} w[n-mR] = C
+                    \end{equation*}
+                    \textbf{Ejemplo:} Ventana Hann con 50\% de Overlap es perfecta.
+                
+\end{frame}
+
+
+\section{Manipulación de Fase}
+
+\begin{frame}{Magnitud vs Fase}
+    
+                    $X(m,k) = |X| \cdot e^{j\phi}$
+                    \begin{itemize}
+                        \item \textbf{Magnitud:} Cuánta energía hay en esa frecuencia. (Lo que vemos en el espectrograma).
+                        \item \textbf{Fase:} Dónde empieza la onda. (Crucial para el tiempo y transientes).
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Creative Phases}
+    
+                    ¿Qué pasa si borramos la fase?
+                    \begin{itemize}
+                        \item \textbf{Fase Cero:} Alineamos todos los cosenos. Suena metálico/robótico ('Robotization').
+                        \item \textbf{Fase Aleatoria:} Desordenamos el tiempo. Suena a susurro suave ('Whisperization').
+                    \end{itemize}
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 05: Robot Voice}
+    \begin{alertblock}{Misión}
+        Implementar un procesador STFT que destruya la información de fase para crear voces artificiales.
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Calcular STFT con \texttt{scipy.signal.stft}.
+        \item Separar Magnitud y Fase (`np.abs`, `np.angle`).
+        \item Forzar nueva fase (0 o Random) y reconstruir con \texttt{istft}.
+        \item Observar la importancia de la condición COLA.
+    \end{itemize}
+\end{frame}
+
+\end{document}

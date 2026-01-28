@@ -1,0 +1,82 @@
+\documentclass{beamer}
+\usetheme{Course}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Clase 08: Síntesis Sustractiva y Chiptune}
+\subtitle{Análisis y Síntesis de Señales Musicales}
+\author{Prof. Patricio de la Cuadra}
+\date{2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Hoja de Ruta}
+    \tableofcontents
+\end{frame}
+
+
+\section{Formas de Onda Primitivas}
+
+\begin{frame}{El Bloque Básico}
+    
+                    \begin{itemize}
+                        \item \textbf{Senoidal:} Pura, sin armónicos.
+                        \item \textbf{Cuadrada:} Solo armónicos impares ($1/n$). Sonido hueco/videojuego.
+                        \item \textbf{Diente de Sierra:} Todos los armónicos ($1/n$). Brillante, cuerda/metal.
+                        \item \textbf{Triangular:} Impares ($1/n^2$). Suave, casi flauta.
+                    \end{itemize}
+                
+\end{frame}
+
+\begin{frame}{Aliasing Digital}
+    
+                    Si generamos matemáticamente una cuadrada perfecta, tiene armónicos infinitos.
+                    \begin{itemize}
+                        \item Al muestrear, los armónicos $> f_s/2$ se reflejan.
+                        \item Produce suciedad digital. En Chiptune 8-bit, ¡esto es deseado!
+                    \end{itemize}
+                
+\end{frame}
+
+
+\section{Chips de Sonido Retro}
+
+\begin{frame}{NES APU (2A03)}
+    
+                    La arquitectura de la Nintendo (1985):
+                    \begin{itemize}
+                        \item 2 Canales de Onda Cuadrada (Melodía).
+                        \item 1 Canal Triangular (Bajo).
+                        \item 1 Canal de Ruido (Percusión/Explosiones).
+                        \item 1 Canal DCM (Samples de baja calidad).
+                    \end{itemize}
+                    Limitaciones creativas estrictas.
+                
+\end{frame}
+
+
+
+\section{El Desafío Semanal}
+
+\begin{frame}{Task 08: Chiptune Hero}
+    \begin{alertblock}{Misión}
+        Sintetizar efectos de sonido icónicos (Moneda, Salto, Explosión) usando formas de onda primitivas.
+    \end{alertblock}
+    \vspace{0.5cm}
+    \textbf{Concepts in Action:}
+    \begin{itemize}
+        \item Generación de Arrays con formas de onda (Square, Noise).
+        \item Sweep de Frecuencia: Modular la frecuencia rápidamente para efectos de 'Salto'.
+        \item Deterioro de bits (Bitcrushing) para autenticidad.
+    \end{itemize}
+\end{frame}
+
+\end{document}

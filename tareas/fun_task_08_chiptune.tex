@@ -1,0 +1,37 @@
+\section*{Desafío Semanal 08: ``Chiptune Hero''}
+
+\begin{center}
+    \textit{``Antes de los Gigabytes, hacíamos magia con 4 canales. ¡It's a me, Mario!''}
+\end{center}
+
+\subsection*{Contexto Creativo}
+La estética 8-bit (NES, Gameboy) no es solo nostalgia; es una lección de maximalismo con recursos mínimos. Los compositores de chiptune usaban arpegios rápidos para simular acordes y ruido blanco para simular explosiones. Tu misión es recrear los efectos de sonido (SFX) icónicos de un videojuego de plataformas usando síntesis aditiva/sustractiva básica.
+
+\subsection*{El Desafío (The Goal)}
+Debes escribir funciones generadoras para sintetzar 3 SFX clásicos:
+\begin{enumerate}
+    \item **The Coin (Moneda):** Dos tonos altos y cortos (ej. Si5 $\to$ Mi6) con una onda cuadrada o triangular y decay rápido.
+    \item **The Jump (Salto):** Una onda cuadrada con un \emph{pitch bend} ascendente rápido (Frequency Slide).
+    \item **The Explosion (Explosión):** Ruido blanco procesado con una envolvente exponencial y (opcional) un filtro LP que se cierra (barrido de frecuencia).
+\end{enumerate}
+
+\subsection*{Instrucciones Técnicas}
+\begin{enumerate}
+    \item **Oscilador Básico:** Implementa un generador de onda cuadrada (\texttt{sign(sin(t))}) y diente de sierra. Para puntos extra, implementa \textbf{Band-Limited Steps (BLEP)} para evitar el aliasing duro (aunque un poco de aliasing es parte de la estética, ¡demasiado suena mal!).
+    \item **Pitch Envelopes:** Para el salto, la frecuencia instantánea $f(t)$ debe aumentar lineal o exponencialmente en el tiempo. Recuerda que la fase es la integral de la frecuencia: $\phi(t) = 2\pi \int_0^t f(\tau) d\tau$.
+    \item **ADSR:** Implementa una envolvente de amplitud (Attack-Decay-Sustain-Release) simple para dar forma a los sonidos.
+    \item **Mix con Aliasing:** Opcionalmente, reduce la tasa de muestreo (Decimation) y la profundidad de bits (Quantization a 4 u 8 bits) al final para darle el color ``crunchy''.
+\end{enumerate}
+
+\subsection*{Rúbrica de Showcase (30\%)}
+\begin{enumerate}
+    \item \textbf{Cool Factor (10\%):} ¿Al escuchar los sonidos, te imaginas a Mario saltando?
+    \item \textbf{Correctitud (10\%):} ¿El pitch slide (salto) es suave (fase continua)?
+    \item \textbf{Explicación (10\%):} Explicar por qué el ruido blanco sirve para percusión.
+\end{enumerate}
+
+\subsection*{Material de Apoyo}
+\begin{itemize}
+    \item \textbf{Lectura:} Capítulos de Síntesis del Manual.
+    \item \textbf{Recurso:} Videos sobre la arquitectura de sonido de Nintendo (NES APU).
+\end{itemize}
